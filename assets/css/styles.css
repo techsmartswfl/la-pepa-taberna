@@ -1,0 +1,223 @@
+/* ============================================================
+   Taberna La Pepa — landing de franquicias
+   Pensada para movil: una sola columna, sin dependencias.
+
+   PALETA Y TIPOGRAFIAS REALES, sacadas del HTML de tabernalapepa.es
+   (Jimdo guarda la configuracion del sitio en window.__WEBSITE_PROPS__):
+
+     colorPalette: MainColor #a4999d · SecondaryColor #d9c5c9
+                   Shade1 #a49999 · Shade2 #d9c9c5 · negro · blanco
+     fontSet:      titulares Poppins 600/700 · cuerpo Roboto 400/700
+     texto:        #323335 · texto suave #848586 · botones negros
+
+   El sitio alterna secciones blancas (texto gris) con secciones malva
+   (texto blanco). Aqui se mantiene ese ritmo: las secciones en malva son
+   ademas las que llevan los logos de los formatos, que vienen en blanco.
+   ============================================================ */
+
+:root{
+  --malva:#a4999d;          /* MainColor, para detalles y bordes */
+  /* Su malva con texto blanco da 2.76:1 de contraste, por debajo del minimo
+     (4.5:1 normal, 3:1 grande). Para los fondos con texto o logos blancos se
+     usa el mismo tono mas profundo, que da 4.68:1. */
+  --malva-fondo:#7d7175;
+  --malva-oscuro:#8d8085;   /* derivado, solo para bordes y hover */
+  --rosa:#d9c5c9;           /* SecondaryColor */
+  --rosa-claro:#d9c9c5;     /* Shade2 */
+  --tinta:#323335;          /* texto */
+  --tinta-suave:#848586;    /* texto secundario */
+  --blanco:#ffffff;
+  --negro:#000000;
+  --radio:14px;
+  --radio-g:22px;
+  --titulo:'Poppins',system-ui,sans-serif;
+  --cuerpo:'Roboto',system-ui,sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:var(--blanco);color:var(--tinta);
+  font-family:var(--cuerpo);font-size:1rem;line-height:1.7;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:84px; /* hueco de la barra fija */
+}
+
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+ul,ol{list-style:none}
+
+.salto{position:absolute;left:-9999px;top:0;background:var(--negro);color:var(--blanco);
+  padding:10px 16px;font-family:var(--titulo);font-weight:600;z-index:300}
+.salto:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--negro);outline-offset:3px}
+
+/* ---------- Tipografia ---------- */
+h1,h2,h3{font-family:var(--titulo);font-weight:600;line-height:1.22;color:inherit}
+h1{font-size:clamp(1.85rem,7.6vw,2.6rem);font-weight:700}
+h2{font-size:clamp(1.35rem,5.4vw,1.9rem);margin-bottom:16px}
+h3{font-size:1.02rem;font-weight:600}
+
+p + p{margin-top:14px}
+
+.kicker{font-family:var(--titulo);font-weight:600;text-transform:uppercase;
+  letter-spacing:.18em;font-size:.72rem;color:var(--tinta-suave);margin-bottom:10px}
+
+.destacada{margin:28px auto 0;max-width:32ch;text-align:center;
+  font-family:var(--titulo);font-weight:600;font-size:1.08rem;line-height:1.45}
+.destacada::before{content:"";display:block;width:54px;height:2px;
+  background:var(--malva);margin:0 auto 18px}
+
+.nota{margin-top:18px;font-size:.88rem;color:var(--tinta-suave);text-align:center}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  padding:15px 24px;border-radius:999px;
+  background:var(--negro);color:var(--blanco);border:1.5px solid var(--negro);
+  font-family:var(--titulo);font-weight:600;font-size:.88rem;letter-spacing:.01em;
+  text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.btn:hover{background:#1a1a1a;border-color:#1a1a1a;transform:translateY(-2px)}
+/* secundario: solo contorno, como en su web */
+.btn-linea{background:transparent;color:var(--tinta);border-color:var(--negro)}
+.btn-linea:hover{background:#e6e6e6;border-color:var(--negro);color:var(--tinta)}
+.btn-ancho{width:100%}
+
+/* ---------- Bloques ---------- */
+.bloque{padding:48px 20px;max-width:820px;margin:0 auto}
+.bloque > p{color:var(--tinta-suave)}
+.bloque h3{margin-top:26px;margin-bottom:8px}
+
+/* Las secciones en malva: texto en blanco, igual que en su web */
+.malva{background:var(--malva-fondo);color:var(--blanco);max-width:none}
+.malva > p,.malva .nota{color:rgba(255,255,255,.88)}
+.malva .kicker{color:rgba(255,255,255,.85)}
+.malva .destacada::before{background:var(--blanco)}
+.malva .interior{max-width:820px;margin:0 auto}
+
+/* ---------- Portada ---------- */
+.hero{background:var(--malva-fondo);color:var(--blanco);padding:40px 20px 44px;
+  text-align:center}
+.hero .kicker{color:rgba(255,255,255,.85)}
+.hero-logo{width:min(62vw,250px);margin:0 auto 24px}
+.hero h1{margin-bottom:16px}
+.hero-texto{color:rgba(255,255,255,.92);max-width:46ch;margin-left:auto;margin-right:auto}
+.hero-botones{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+/* sobre el malva, el boton principal es blanco con tinta oscura */
+.hero .btn{background:var(--blanco);color:var(--tinta);border-color:var(--blanco)}
+.hero .btn:hover{background:#e6e6e6;border-color:#e6e6e6}
+.hero .btn-linea{background:transparent;color:var(--blanco);border-color:var(--blanco)}
+.hero .btn-linea:hover{background:rgba(255,255,255,.14)}
+
+/* ---------- Listas ---------- */
+.lista{margin-top:14px}
+.lista li{position:relative;padding:14px 0 14px 20px;
+  border-bottom:1px solid var(--rosa-claro);color:var(--tinta-suave)}
+.lista li::before{content:"";position:absolute;left:0;top:24px;width:7px;height:7px;
+  border-radius:50%;background:var(--malva)}
+.lista strong{display:block;color:var(--tinta);font-weight:700;font-family:var(--titulo)}
+
+/* ---------- Los formatos de cada dia ---------- */
+/* Fondo mas oscuro que la seccion, no mas claro: aclararlo bajaba el
+   contraste del texto blanco por debajo del minimo. */
+.dia{margin-top:18px;padding:24px 20px;background:rgba(0,0,0,.12);
+  border:1px solid rgba(255,255,255,.3);border-radius:var(--radio-g)}
+.dia-cuando{font-family:var(--titulo);font-weight:700;text-transform:uppercase;
+  letter-spacing:.16em;font-size:.7rem;color:var(--blanco);margin-bottom:12px}
+.dia-nombre{font-size:1.4rem;font-weight:700;margin-bottom:10px}
+.dia-logo{width:min(80%,290px);margin:0 0 14px}
+.dia-lema{font-weight:500;margin-bottom:12px}
+.dia p{color:rgba(255,255,255,.92);font-size:.95rem}
+
+/* ---------- Diferenciales ---------- */
+.numerada{counter-reset:n;margin-top:22px}
+.numerada li{counter-increment:n;position:relative;padding:20px 0 20px 54px;
+  border-bottom:1px solid var(--rosa-claro)}
+.numerada li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:19px;
+  font-family:var(--titulo);font-weight:700;font-size:1.4rem;color:var(--malva)}
+.numerada h3{margin:0 0 6px}
+.numerada p{color:var(--tinta-suave);font-size:.95rem}
+
+/* ---------- Que ofrece ---------- */
+.tarjetas{display:grid;gap:12px;margin-top:22px}
+.tarjetas li{padding:18px 20px;background:var(--rosa-claro);border-radius:var(--radio)}
+.tarjetas h3{margin:0 0 6px}
+.tarjetas p{color:#4a4547;font-size:.93rem}
+
+/* ---------- El camino ---------- */
+.pasos{counter-reset:p;margin-top:22px}
+.pasos li{counter-increment:p;position:relative;padding:0 0 26px 58px}
+.pasos li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:0;
+  width:38px;height:38px;border-radius:50%;background:var(--malva);color:var(--blanco);
+  font-family:var(--titulo);font-weight:700;font-size:.92rem;display:flex;
+  align-items:center;justify-content:center}
+.pasos li::after{content:"";position:absolute;left:18px;top:40px;bottom:2px;width:2px;
+  background:var(--rosa-claro)}
+.pasos li:last-child{padding-bottom:0}
+.pasos li:last-child::after{display:none}
+.pasos h3{margin:6px 0 6px}
+.pasos p{color:var(--tinta-suave);font-size:.95rem}
+
+/* ---------- Galeria (huecos hasta que lleguen las fotos) ---------- */
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+.galeria li{aspect-ratio:4/3;display:flex;align-items:flex-end;
+  background:var(--rosa-claro);border:1px dashed var(--malva);border-radius:var(--radio)}
+.galeria li:first-child{grid-column:1 / -1;aspect-ratio:16/9}
+.galeria span{padding:12px 14px;font-family:var(--titulo);font-weight:600;
+  text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#4a4547}
+
+/* ---------- Formulario ---------- */
+.bloque-form{background:var(--rosa-claro);border-radius:var(--radio-g);
+  margin:30px auto;max-width:780px;padding:36px 22px}
+.bloque-form > p{color:#4a4547}
+form{margin-top:24px}
+.campo{display:block;margin-bottom:16px}
+.campo label{display:block;font-family:var(--titulo);font-weight:600;font-size:.84rem;
+  color:var(--tinta);margin-bottom:6px}
+.campo label span[aria-hidden]{color:var(--malva-oscuro)}
+.campo input,.campo select,.campo textarea{
+  width:100%;padding:13px 14px;border-radius:10px;
+  border:1px solid var(--tinta);background:var(--blanco);
+  color:var(--tinta);font-family:var(--cuerpo);font-size:1rem}
+.campo textarea{resize:vertical;min-height:110px}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--negro)}
+.campo select{appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--tinta) 50%),
+    linear-gradient(135deg,var(--tinta) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;
+  background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.campo-check label{display:flex;gap:10px;align-items:flex-start;font-family:var(--cuerpo);
+  font-weight:400;font-size:.88rem;color:#4a4547;line-height:1.5}
+.campo-check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--negro)}
+.enlace{color:var(--tinta);text-decoration:underline}
+.form-error{margin:0 0 14px;color:#a3202a;font-size:.88rem;font-weight:500}
+.form-ok{margin-top:22px;padding:16px 18px;border-radius:var(--radio);
+  background:var(--blanco);border:1px solid var(--malva);color:var(--tinta)}
+
+/* ---------- Pie ---------- */
+.pie{background:var(--malva-fondo);color:var(--blanco);padding:38px 20px 44px;text-align:center}
+.pie img{width:124px;margin:0 auto 16px}
+.pie-lema{font-family:var(--titulo);font-weight:600;font-size:1rem;margin-bottom:18px}
+.pie-datos{font-size:.82rem;color:rgba(255,255,255,.85);line-height:1.6}
+.pie-datos a{color:inherit}
+.pie-legal{margin-top:14px;font-size:.8rem}
+.pie-legal a{color:rgba(255,255,255,.92);text-decoration:underline}
+
+/* ---------- Barra fija ---------- */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:200;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.96);border-top:1px solid var(--rosa-claro)}
+.barra .btn{width:100%}
+
+/* ---------- Pantallas grandes ---------- */
+@media (min-width:680px){
+  .hero{padding:66px 24px 58px}
+  .hero-botones{flex-direction:row;justify-content:center}
+  .bloque{padding:64px 24px}
+  .malva{padding-left:24px;padding-right:24px}
+  .tarjetas{grid-template-columns:repeat(2,1fr)}
+  .galeria{grid-template-columns:repeat(3,1fr)}
+  .galeria li:first-child{grid-column:1 / -1}
+  .bloque-form{padding:42px 38px}
+  .barra{display:none}
+  body{padding-bottom:0}
+}

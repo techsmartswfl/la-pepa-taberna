@@ -1,0 +1,66 @@
+# Landing de franquicias — Taberna La Pepa
+
+Página única para captar franquiciados e inversores. Sitio estático, sin build:
+se abre `index.html` en el navegador y ya.
+
+```
+landing/
+├─ index.html              ← la página, con las 9 secciones del guion
+├─ assets/
+│  ├─ css/styles.css        ← todos los estilos
+│  ├─ js/main.js            ← barra fija + envío del formulario
+│  └─ img/                  ← logos (png + webp de cada uno)
+└─ README.md
+```
+
+## Identidad: de dónde sale
+
+No está inventada. Jimdo guarda la configuración del sitio en el HTML
+(`window.__WEBSITE_PROPS__`), y de ahí salen los valores reales de
+tabernalapepa.es:
+
+| | |
+|---|---|
+| MainColor | `#a4999d` (malva) |
+| SecondaryColor | `#d9c5c9` · Shade2 `#d9c9c5` |
+| Texto | `#323335` · suave `#848586` |
+| Titulares | Poppins 600/700 |
+| Cuerpo | Roboto 400/700 |
+| Botones | negros, píldora |
+
+**Una desviación deliberada:** su malva con texto blanco da **2,76:1** de
+contraste, por debajo del mínimo de WCAG (4,5:1 texto normal, 3:1 grande). Como
+los logos de los formatos solo existen en blanco y necesitan fondo oscuro, esas
+secciones usan `--malva-fondo: #7d7175`, el mismo tono más profundo, que da
+**4,68:1**. Si se prefiere fidelidad exacta a costa de legibilidad, se cambia
+esa variable y listo.
+
+## Pendientes
+
+- **Fotos y vídeo.** La sección 8 (galería) son huecos marcados a la espera del
+  material real; el guion también pide un vídeo en la portada. Sin eso, la
+  página funciona pero no enseña el local.
+- **Faltan dos logos de formato:** *Sevillanas de La Pepa* y *Sábados en
+  familia*. Esos dos días se muestran con tipografía; los otros tres
+  (Comedia, Duende, Cañas) ya llevan su logo.
+- **Destino del formulario.** Hoy abre el correo del visitante con los datos
+  rellenados, a `franquicias@tabernalapepa.es`, que es **una suposición**:
+  confirmar la dirección antes de publicar o se pierden los leads. Lo suyo sería
+  enviarlo a un backend o al CRM.
+- **Tramos de inversión.** Los del desplegable son provisionales; los tiene que
+  definir la empresa.
+- **Dónde se publica.** Su web está hecha en **Jimdo Dolphin**, que no admite
+  subir páginas HTML propias. Esta landing necesita hosting aparte (por ejemplo
+  un subdominio tipo `franquicias.tabernalapepa.es`) o habría que rehacerla
+  dentro de Jimdo, perdiendo control sobre la maquetación.
+- La página está en `noindex` mientras sea provisional.
+
+## Notas
+
+- Los enlaces legales apuntan a las páginas reales de su web (aviso legal y
+  política de privacidad), no a páginas nuevas.
+- Su web ya tiene una página *«Abre tu Taberna La Pepa»*: conviene decidir si
+  esta landing la sustituye, la complementa o convive con ella.
+- Para revisar la maquetación en móvil de verdad, ver
+  `verificar-landings-movil` en las notas: Chrome headless dentro de un iframe
+  del ancho que toque.
