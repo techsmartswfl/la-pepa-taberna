@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="assets/css/styles.css?v=20261202b" />
+<link rel="stylesheet" href="assets/css/styles.css?v=20261204a" />
 </head>
 <body>
 
@@ -34,8 +34,10 @@
     <p class="kicker">Franquicias</p>
     <h1>Lleva el sabor del sur a tu ciudad</h1>
     <p class="hero-texto">
-      Gastronomía andaluza, música en directo y entretenimiento en un mismo concepto. Una marca
-      con personalidad propia y un modelo pensado para crecer.
+      Gastronomía andaluza, música en directo y entretenimiento en un mismo concepto.
+    </p>
+    <p class="hero-texto hero-texto-fuerte">
+      ¡Una marca con personalidad propia y un modelo pensado para crecer!
     </p>
     <nav class="hero-botones" aria-label="Acciones principales">
       <a class="btn" href="#formulario">Quiero abrir mi franquicia</a>
@@ -59,6 +61,18 @@
       parte del proyecto.
     </p>
     <p class="destacada">Un poco de sur para no perder el norte.</p>
+
+    <!-- Video de presentacion. PENDIENTE: falta el archivo. Cuando llegue, se
+         sustituye el div .video-hueco por un <video> con su poster y el boton
+         pasa a controlarlo. La maquetacion no cambia. -->
+    <div class="video-intro">
+      <div class="video-hueco">
+        <span class="video-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19" /></svg>
+        </span>
+      </div>
+      <p class="video-pie">Un minuto y lo entiendes: esto no es un restaurante al uso.</p>
+    </div>
   </section>
 
   <!-- ============ 3. GASTRONOMÍA ============ -->
@@ -69,26 +83,28 @@
       pensada para compartir.
     </p>
 
-    <ul class="lista">
+    <!-- PENDIENTE: faltan las fotos de cada apartado. Al llegar, se sustituye
+         cada div .sabor-foto por la imagen; el resto queda igual. -->
+    <ul class="sabores">
       <li>
-        <strong>Tapas y frituras andaluzas</strong>
-        tortillitas de camarones, cazón en adobo, choco frito, boquerones.
+        <div class="sabor-foto"></div>
+        <h3>Tapas y frituras andaluzas</h3>
       </li>
       <li>
-        <strong>Sabores ibéricos</strong>
-        pluma y presa ibérica, pinchos y platos a la plancha.
+        <div class="sabor-foto"></div>
+        <h3>Sabores ibéricos</h3>
       </li>
       <li>
-        <strong>Para compartir</strong>
-        raciones pensadas para disfrutar en compañía.
+        <div class="sabor-foto"></div>
+        <h3>Para compartir</h3>
       </li>
       <li>
-        <strong>Postres caseros</strong>
-        tarta de queso de La Pepa y coulant de chocolate.
+        <div class="sabor-foto"></div>
+        <h3>Postres caseros</h3>
       </li>
       <li>
-        <strong>Bodega</strong>
-        manzanilla de Sanlúcar, fino, vinos de Cádiz y rebujito.
+        <div class="sabor-foto"></div>
+        <h3>Bodega</h3>
       </li>
     </ul>
 
@@ -270,7 +286,7 @@
 
     <ul class="galeria">
       <li><span>Nuestra gastronomía</span></li>
-      <li><span>El ambiente</span></li>
+      <li><span>Eventos de empresa</span></li>
       <li><span>Las sevillanas</span></li>
       <li><span>Noches de Comedia</span></li>
       <li><span>Sábados en familia</span></li>
@@ -303,35 +319,6 @@
       <p class="campo">
         <label for="ciudad">Ciudad y país donde te gustaría abrir <span aria-hidden="true">*</span></label>
         <input id="ciudad" name="ciudad" type="text" required />
-      </p>
-      <p class="campo">
-        <label for="local">¿Dispones de un local?</label>
-        <select id="local" name="local">
-          <option value="">Selecciona una opción</option>
-          <option>Sí</option>
-          <option>No</option>
-          <option>Estoy buscando</option>
-        </select>
-      </p>
-      <p class="campo">
-        <label for="experiencia">¿Tienes experiencia en hostelería?</label>
-        <select id="experiencia" name="experiencia">
-          <option value="">Selecciona una opción</option>
-          <option>Sí</option>
-          <option>No</option>
-        </select>
-      </p>
-      <!-- Los tramos de inversión los tiene que definir la empresa: estos son
-           provisionales y hay que confirmarlos antes de publicar. -->
-      <p class="campo">
-        <label for="inversion">Inversión prevista</label>
-        <select id="inversion" name="inversion">
-          <option value="">Prefiero comentarlo más adelante</option>
-          <option>Hasta 100.000 €</option>
-          <option>Entre 100.000 € y 200.000 €</option>
-          <option>Entre 200.000 € y 300.000 €</option>
-          <option>Más de 300.000 €</option>
-        </select>
       </p>
       <p class="campo">
         <label for="proyecto">Cuéntanos brevemente tu proyecto</label>
@@ -380,6 +367,6 @@
   <a class="btn" href="#formulario">Quiero abrir mi franquicia</a>
 </div>
 
-<script src="assets/js/main.js?v=20261202b"></script>
+<script src="assets/js/main.js?v=20261204a"></script>
 </body>
 </html>

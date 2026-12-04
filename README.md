@@ -24,6 +24,7 @@ tabernalapepa.es:
 | MainColor | `#a4999d` (malva) |
 | SecondaryColor | `#d9c5c9` · Shade2 `#d9c9c5` |
 | Texto | `#323335` · suave `#848586` |
+| Fondo oscuro | `#4a3c37` (café, a petición del cliente) |
 | Titulares | Poppins 600/700 |
 | Cuerpo | Roboto 400/700 |
 | Botones | negros, píldora |
@@ -37,9 +38,10 @@ esa variable y listo.
 
 ## Pendientes
 
-- **Fotos y vídeo.** La sección 8 (galería) son huecos marcados a la espera del
-  material real; el guion también pide un vídeo en la portada. Sin eso, la
-  página funciona pero no enseña el local.
+- **Fotos y vídeo.** Hay tres sitios esperando material, todos con el hueco ya
+  maquetado: la galería (sección 8), las cinco fotos de los sabores, y el
+  vídeo de presentación que va tras la frase de marca. Al llegar los archivos
+  solo hay que sustituir el hueco; la maquetación no cambia.
 - **Faltan dos logos de formato:** *Sevillanas de La Pepa* y *Sábados en
   familia*. Esos dos días se muestran con tipografía; los otros tres
   (Comedia, Duende, Cañas) ya llevan su logo.
@@ -47,8 +49,6 @@ esa variable y listo.
   rellenados, a `franquicias@tabernalapepa.es`, que es **una suposición**:
   confirmar la dirección antes de publicar o se pierden los leads. Lo suyo sería
   enviarlo a un backend o al CRM.
-- **Tramos de inversión.** Los del desplegable son provisionales; los tiene que
-  definir la empresa.
 - **Dónde se publica.** Su web está hecha en **Jimdo Dolphin**, que no admite
   subir páginas HTML propias. Esta landing necesita hosting aparte (por ejemplo
   un subdominio tipo `franquicias.tabernalapepa.es`) o habría que rehacerla

@@ -17,10 +17,11 @@
 
 :root{
   --malva:#a4999d;          /* MainColor, para detalles y bordes */
-  /* Su malva con texto blanco da 2.76:1 de contraste, por debajo del minimo
-     (4.5:1 normal, 3:1 grande). Para los fondos con texto o logos blancos se
-     usa el mismo tono mas profundo, que da 4.68:1. */
-  --malva-fondo:#7d7175;
+  /* Fondo de las secciones con texto y logos blancos. Su malva (#a4999d) solo
+     da 2.76:1 con texto blanco, por debajo del minimo. Este cafe oscuro da
+     9.9:1 y mantiene el tono calido de la marca. */
+  --cafe-fondo:#4a3c37;
+  --malva-fondo:#4a3c37;
   --malva-oscuro:#8d8085;   /* derivado, solo para bordes y hover */
   --rosa:#d9c5c9;           /* SecondaryColor */
   --rosa-claro:#d9c9c5;     /* Shade2 */
@@ -70,6 +71,18 @@ p + p{margin-top:14px}
 
 .nota{margin-top:18px;font-size:.88rem;color:var(--tinta-suave);text-align:center}
 
+/* ---------- Video de presentacion ---------- */
+.video-intro{margin-top:28px}
+.video-hueco{aspect-ratio:16/9;border-radius:var(--radio-g);background:var(--cafe-fondo);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:filter .2s ease}
+.video-hueco:hover{filter:brightness(1.12)}
+.video-play{display:flex;align-items:center;justify-content:center;
+  width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.92)}
+.video-play svg{width:30px;height:30px;fill:var(--cafe-fondo);margin-left:4px}
+.video-pie{margin-top:12px;text-align:center;font-family:var(--titulo);font-weight:600;
+  font-size:.95rem;color:var(--tinta)}
+
 /* ---------- Botones ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;
   padding:15px 24px;border-radius:999px;
@@ -101,6 +114,8 @@ p + p{margin-top:14px}
 .hero-logo{width:min(62vw,250px);margin:0 auto 24px}
 .hero h1{margin-bottom:16px}
 .hero-texto{color:rgba(255,255,255,.92);max-width:46ch;margin-left:auto;margin-right:auto}
+.hero-texto-fuerte{font-family:var(--titulo);font-weight:600;font-size:1.05rem;
+  color:var(--blanco);margin-top:16px}
 .hero-botones{display:flex;flex-direction:column;gap:12px;margin-top:28px}
 /* sobre el malva, el boton principal es blanco con tinta oscura */
 .hero .btn{background:var(--blanco);color:var(--tinta);border-color:var(--blanco)}
@@ -109,12 +124,15 @@ p + p{margin-top:14px}
 .hero .btn-linea:hover{background:rgba(255,255,255,.14)}
 
 /* ---------- Listas ---------- */
-.lista{margin-top:14px}
-.lista li{position:relative;padding:14px 0 14px 20px;
-  border-bottom:1px solid var(--rosa-claro);color:var(--tinta-suave)}
-.lista li::before{content:"";position:absolute;left:0;top:24px;width:7px;height:7px;
-  border-radius:50%;background:var(--malva)}
-.lista strong{display:block;color:var(--tinta);font-weight:700;font-family:var(--titulo)}
+/* Cada sabor con su foto. El hueco a rayas es provisional: al llegar las
+   imagenes se sustituye por un <img> con las mismas medidas. */
+.sabores{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.sabores li{text-align:center}
+.sabor-foto{aspect-ratio:1/1;border-radius:var(--radio);background:var(--rosa-claro);
+  border:1px dashed var(--malva);margin-bottom:10px}
+.sabores img{aspect-ratio:1/1;object-fit:cover;border-radius:var(--radio);
+  margin-bottom:10px;width:100%}
+.sabores h3{font-size:.95rem;line-height:1.3;margin:0}
 
 /* ---------- Los formatos de cada dia ---------- */
 /* Fondo mas oscuro que la seccion, no mas claro: aclararlo bajaba el

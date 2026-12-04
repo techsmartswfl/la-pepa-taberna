@@ -37,9 +37,6 @@
     email: 'Correo electronico',
     telefono: 'Telefono',
     ciudad: 'Ciudad y pais',
-    local: 'Dispone de local',
-    experiencia: 'Experiencia en hosteleria',
-    inversion: 'Inversion prevista',
     proyecto: 'Su proyecto'
   };
 
