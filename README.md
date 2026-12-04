@@ -38,10 +38,12 @@ esa variable y listo.
 
 ## Pendientes
 
-- **Fotos y vídeo.** Hay tres sitios esperando material, todos con el hueco ya
-  maquetado: la galería (sección 8), las cinco fotos de los sabores, y el
-  vídeo de presentación que va tras la frase de marca. Al llegar los archivos
-  solo hay que sustituir el hueco; la maquetación no cambia.
+- **Faltan fotos** en dos sitios, con el hueco ya maquetado: la galería
+  (sección 8) y las cinco de los sabores. Al llegar solo hay que sustituir el
+  hueco por la imagen.
+- El **vídeo de presentación** ya está puesto: ,
+  minuto y medio con audio, 8,9 MB desde un original de 140 MB. Lleva
+  , así que no se descarga hasta que alguien le da al play.
 - **Faltan dos logos de formato:** *Sevillanas de La Pepa* y *Sábados en
   familia*. Esos dos días se muestran con tipografía; los otros tres
   (Comedia, Duende, Cañas) ya llevan su logo.

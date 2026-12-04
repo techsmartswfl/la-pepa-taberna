@@ -73,13 +73,10 @@ p + p{margin-top:14px}
 
 /* ---------- Video de presentacion ---------- */
 .video-intro{margin-top:28px}
-.video-hueco{aspect-ratio:16/9;border-radius:var(--radio-g);background:var(--cafe-fondo);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
-  transition:filter .2s ease}
-.video-hueco:hover{filter:brightness(1.12)}
-.video-play{display:flex;align-items:center;justify-content:center;
-  width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.92)}
-.video-play svg{width:30px;height:30px;fill:var(--cafe-fondo);margin-left:4px}
+/* Controles nativos a proposito: el video dura minuto y medio y conviene
+   poder pausar, buscar y ponerlo a pantalla completa. */
+.video-pepa{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radio-g);
+  background:var(--cafe-fondo);object-fit:cover}
 .video-pie{margin-top:12px;text-align:center;font-family:var(--titulo);font-weight:600;
   font-size:.95rem;color:var(--tinta)}
 
@@ -111,7 +108,7 @@ p + p{margin-top:14px}
 .hero{background:var(--malva-fondo);color:var(--blanco);padding:40px 20px 44px;
   text-align:center}
 .hero .kicker{color:rgba(255,255,255,.85)}
-.hero-logo{width:min(62vw,250px);margin:0 auto 24px}
+.hero-logo{width:min(58vw,230px);margin:0 auto 22px}
 .hero h1{margin-bottom:16px}
 .hero-texto{color:rgba(255,255,255,.92);max-width:46ch;margin-left:auto;margin-right:auto}
 .hero-texto-fuerte{font-family:var(--titulo);font-weight:600;font-size:1.05rem;
