@@ -72,10 +72,9 @@ p + p{margin-top:14px}
 .nota{margin-top:18px;font-size:.88rem;color:var(--tinta-suave);text-align:center}
 
 /* ---------- Video de presentacion ---------- */
-/* Mismo fondo cafe que la seccion "Nuestro gran diferencial", para que el
-   video se lea como un modulo propio y no como una imagen suelta. */
-.video-intro{margin-top:28px;background:var(--cafe-fondo);
-  border-radius:var(--radio-g);padding:16px 16px 14px}
+/* El fondo y el ancho los pone la clase .malva de la seccion; aqui solo se
+   quita el hueco de arriba, que ya lo da el borde de la seccion anterior. */
+.video-intro{padding-top:34px;padding-bottom:34px}
 /* Controles nativos a proposito: el video dura minuto y medio y conviene
    poder pausar, buscar y ponerlo a pantalla completa. */
 .video-pepa{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radio);
