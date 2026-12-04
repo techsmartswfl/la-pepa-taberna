@@ -72,13 +72,16 @@ p + p{margin-top:14px}
 .nota{margin-top:18px;font-size:.88rem;color:var(--tinta-suave);text-align:center}
 
 /* ---------- Video de presentacion ---------- */
-.video-intro{margin-top:28px}
+/* Mismo fondo cafe que la seccion "Nuestro gran diferencial", para que el
+   video se lea como un modulo propio y no como una imagen suelta. */
+.video-intro{margin-top:28px;background:var(--cafe-fondo);
+  border-radius:var(--radio-g);padding:16px 16px 14px}
 /* Controles nativos a proposito: el video dura minuto y medio y conviene
    poder pausar, buscar y ponerlo a pantalla completa. */
-.video-pepa{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radio-g);
-  background:var(--cafe-fondo);object-fit:cover}
+.video-pepa{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radio);
+  background:#000;object-fit:cover}
 .video-pie{margin-top:12px;text-align:center;font-family:var(--titulo);font-weight:600;
-  font-size:.95rem;color:var(--tinta)}
+  font-size:.95rem;color:var(--blanco)}
 
 /* ---------- Botones ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;
