@@ -41,9 +41,9 @@ esa variable y listo.
 - **Faltan fotos** en dos sitios, con el hueco ya maquetado: la galería
   (sección 8) y las cinco de los sabores. Al llegar solo hay que sustituir el
   hueco por la imagen.
-- El **vídeo de presentación** ya está puesto: ,
+- El **vídeo de presentación** ya está puesto: `assets/video/intro.mp4`,
   minuto y medio con audio, 8,9 MB desde un original de 140 MB. Lleva
-  , así que no se descarga hasta que alguien le da al play.
+  `preload="none"`, así que no se descarga hasta que alguien le da al play.
 - **Faltan dos logos de formato:** *Sevillanas de La Pepa* y *Sábados en
   familia*. Esos dos días se muestran con tipografía; los otros tres
   (Comedia, Duende, Cañas) ya llevan su logo.
