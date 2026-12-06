@@ -39,7 +39,7 @@ esa variable y listo.
 ## Pendientes
 
 - **Faltan fotos** en dos sitios, con el hueco ya maquetado: la galería
-  (sección 8) y las cinco de los sabores. Al llegar solo hay que sustituir el
+  (sección 8) y las cuatro de los sabores. Al llegar solo hay que sustituir el
   hueco por la imagen.
 - El **vídeo de presentación** ya está puesto: `assets/video/intro.mp4`,
   minuto y medio con audio, 8,9 MB desde un original de 140 MB. Lleva
@@ -56,6 +56,9 @@ esa variable y listo.
   un subdominio tipo `franquicias.tabernalapepa.es`) o habría que rehacerla
   dentro de Jimdo, perdiendo control sobre la maquetación.
 - La página está en `noindex` mientras sea provisional.
+- **El mapa del pie** es un `iframe` de Google con la dirección del local
+  (Calle Felipe II, 23, Parla). En Chrome headless sale en blanco; en un
+  navegador normal carga bien.
 
 ## Notas
 

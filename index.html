@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="assets/css/styles.css?v=20261204d" />
+<link rel="stylesheet" href="assets/css/styles.css?v=20261206a" />
 </head>
 <body>
 
@@ -69,12 +69,12 @@
        hasta que alguien le da al play. Hasta entonces solo se ve el poster. -->
   <section class="bloque malva video-intro">
    <div class="interior">
+     <h2 class="video-titulo">Dale al play y conócenos</h2>
      <video class="video-pepa" controls playsinline preload="none"
             poster="assets/video/intro-poster.jpg">
        <source src="assets/video/intro.mp4" type="video/mp4" />
        Tu navegador no puede reproducir este vídeo.
      </video>
-     <p class="video-pie">Dale al play: esto no es un restaurante al uso.</p>
    </div>
   </section>
 
@@ -91,7 +91,7 @@
     <ul class="sabores">
       <li>
         <div class="sabor-foto"></div>
-        <h3>Tapas y frituras andaluzas</h3>
+        <h3>Frituras andaluzas</h3>
       </li>
       <li>
         <div class="sabor-foto"></div>
@@ -104,10 +104,6 @@
       <li>
         <div class="sabor-foto"></div>
         <h3>Postres caseros</h3>
-      </li>
-      <li>
-        <div class="sabor-foto"></div>
-        <h3>Bodega</h3>
       </li>
     </ul>
 
@@ -298,6 +294,26 @@
     </ul>
   </section>
 
+  <!-- ============ REDES SOCIALES ============
+       Botones cortos en una fila con la etiqueta en dos lineas, igual que en
+       las landings de Smart: se rellenan al pasar el cursor. -->
+  <section class="bloque malva redes">
+   <div class="interior">
+    <h2>Síguenos en Instagram y TikTok</h2>
+    <p>El día a día de La Pepa: los platos, la música y las noches que no salen en ningún sitio más.</p>
+    <div class="redes-botones">
+      <a href="https://www.instagram.com/taberna.lapepa/" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span><small>Síguenos en</small><b>Instagram</b></span>
+      </a>
+      <a href="https://www.tiktok.com/@taberna.lapepa" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        <span><small>Síguenos en</small><b>TikTok</b></span>
+      </a>
+    </div>
+   </div>
+  </section>
+
   <!-- ============ 9. FORMULARIO ============ -->
   <section class="bloque bloque-form" id="formulario">
     <h2>¿Quieres llevar La Pepa a tu ciudad?</h2>
@@ -355,9 +371,13 @@
   <p class="pie-lema">Taberna La Pepa. Un poco de sur para no perder el norte.</p>
   <p class="pie-datos">
     Surestauración Mara, S.L. · NIF B87700183<br />
-    C/ Domingo Malagón, 3, 4º · 28982 Parla, Madrid<br />
+    <a href="https://maps.app.goo.gl/BNwTezEPgdHo4W728" target="_blank" rel="noopener">Calle Felipe II, 23 · Parla, Madrid</a><br />
     <a href="tel:+34918634599">918 634 599</a>
   </p>
+  <iframe class="pie-mapa"
+    src="https://www.google.com/maps?q=Taberna+La+Pepa,+Calle+Felipe+II,+23,+Parla,+Madrid&amp;z=16&amp;output=embed"
+    title="Ubicación de Taberna La Pepa en Parla, Madrid"
+    loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
   <p class="pie-legal">
     <a href="https://www.tabernalapepa.es/aviso-legal/" target="_blank" rel="noopener">Aviso legal</a>
     &nbsp;·&nbsp;
