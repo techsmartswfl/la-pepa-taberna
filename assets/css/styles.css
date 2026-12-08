@@ -200,6 +200,14 @@ p + p{margin-top:14px}
 .pasos h3{margin:6px 0 6px}
 .pasos p{color:var(--tinta-suave);font-size:.95rem}
 
+/* "El camino" va sobre el cafe, asi que hay que repintar lo que estaba
+   pensado para fondo claro: el texto gris no se leeria y el numero blanco
+   sobre el circulo malva se queda en 2,8:1. Con el circulo en blanco y el
+   numero en tinta sube a 11,6:1. */
+.malva .pasos p{color:rgba(255,255,255,.9)}
+.malva .pasos li::before{background:var(--blanco);color:var(--tinta)}
+.malva .pasos li::after{background:rgba(255,255,255,.45)}
+
 /* ---------- Galeria (huecos hasta que lleguen las fotos) ---------- */
 .galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
 .galeria li{aspect-ratio:4/3;display:flex;align-items:flex-end;
