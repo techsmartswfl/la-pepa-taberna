@@ -17,6 +17,31 @@
     }, { rootMargin: '-60px 0px 0px 0px' }).observe(hero);
   }
 
+  /* ---------- Videos de fondo de cada formato ----------
+     Van sin "autoplay" a proposito: son cinco videos y, con autoplay, el
+     navegador los descargaria todos nada mas abrir la pagina. Aqui cada uno
+     arranca cuando su tarjeta esta a punto de verse y se para al salir, asi
+     que quien no baje hasta ahi no se descarga nada. Sin JS o con el video
+     roto queda el poster, que es lo que pinta el propio <video>. */
+  var videos = document.querySelectorAll('.dia-video');
+  var quietos = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (videos.length && 'IntersectionObserver' in window && !quietos.matches) {
+    var miron = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          /* play() devuelve una promesa que falla, por ejemplo, si el sistema
+             esta en ahorro de energia. No pasa nada: se queda el poster. */
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '200px 0px' });
+    Array.prototype.forEach.call(videos, function (v) { miron.observe(v); });
+  }
+
   /* ---------- Formulario ----------
      PENDIENTE: de momento abre el correo del visitante con los datos ya
      escritos. Cuando haya backend (o un webhook del CRM), se sustituye este

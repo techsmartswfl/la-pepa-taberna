@@ -39,8 +39,20 @@ esa variable y listo.
 ## Pendientes
 
 - **Faltan fotos** en dos sitios, con el hueco ya maquetado: la galería
-  (sección 8) y las cuatro de los sabores. Al llegar solo hay que sustituir el
-  hueco por la imagen.
+  (sección 8) y tres de los cuatro sabores — *Frituras andaluzas* ya está
+  puesta; faltan ibéricos, para compartir y postres. Los huecos son 4:5, el
+  formato en que vienen las fotos, así que entran sin recortar.
+- **Vídeos de fondo.** La portada y las cinco tarjetas de formato llevan
+  vídeo de fondo bajo un velo oscuro. Los cinco de las tarjetas no se
+  descargan al abrir: `preload="none"` y sin `autoplay`; los arranca el
+  `IntersectionObserver` de `main.js` cuando la tarjeta esta a punto de verse
+  y los para al salir. Pesos: portada 2,2 MB; tarjetas entre 0,9 y 1,5 MB.
+  Originales 1920x1080 con audio, de 24 a 31 s; salida 800 px (1100 la
+  portada), sin pista de audio y CRF 33.
+- **El velo no es decorativo.** Sobre los fotogramas claros el texto blanco
+  no llega al mínimo de contraste. Con `rgba(40,30,26,.66)` en las tarjetas
+  y el degradado de la portada, ningún fotograma baja de 5:1. Si se aclara,
+  hay que volver a comprobarlo.
 - El **vídeo de presentación** ya está puesto: `assets/video/intro.mp4`,
   minuto y medio con audio, 8,9 MB desde un original de 140 MB. Lleva
   `preload="none"`, así que no se descarga hasta que alguien le da al play.
