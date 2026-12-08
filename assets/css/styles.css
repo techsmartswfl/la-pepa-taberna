@@ -144,8 +144,12 @@ p + p{margin-top:14px}
 /* ---------- Los formatos de cada dia ---------- */
 /* Fondo mas oscuro que la seccion, no mas claro: aclararlo bajaba el
    contraste del texto blanco por debajo del minimo. */
+/* Las cinco tarjetas, del mismo alto. En una rejilla de altura automatica
+   las filas 1fr se igualan a la mas alta, asi que no hace falta fijar una
+   altura a mano (que se rompia al cambiar de ancho o de texto). */
+.dias{display:grid;grid-auto-rows:1fr;gap:18px;margin-top:18px}
 .dia{position:relative;isolation:isolate;overflow:hidden;
-  margin-top:18px;padding:24px 20px;background:rgba(0,0,0,.12);
+  padding:24px 20px;background:rgba(0,0,0,.12);
   border:1px solid rgba(255,255,255,.3);border-radius:var(--radio-g)}
 .dia-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 /* Mismo motivo que en la portada: el velo mantiene el texto por encima de
