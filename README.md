@@ -44,9 +44,9 @@ esa variable y listo.
 - El **vídeo de presentación** ya está puesto: `assets/video/intro.mp4`,
   minuto y medio con audio, 8,9 MB desde un original de 140 MB. Lleva
   `preload="none"`, así que no se descarga hasta que alguien le da al play.
-- **Faltan dos logos de formato:** *Sevillanas de La Pepa* y *Sábados en
-  familia*. Esos dos días se muestran con tipografía; los otros tres
-  (Comedia, Duende, Cañas) ya llevan su logo.
+- **Falta un logo de formato:** *Sevillanas de La Pepa*. Ese día se muestra
+  con tipografía; los otros cuatro (Comedia, Sábados en Familia, Duende,
+  Cañas) ya llevan su logo.
 - **Destino del formulario.** Hoy abre el correo del visitante con los datos
   rellenados, a `franquicias@tabernalapepa.es`, que es **una suposición**:
   confirmar la dirección antes de publicar o se pierden los leads. Lo suyo sería
