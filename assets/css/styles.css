@@ -158,8 +158,16 @@ p + p{margin-top:14px}
   background:rgba(40,30,26,.66)}
 .dia-cuando{font-family:var(--titulo);font-weight:700;text-transform:uppercase;
   letter-spacing:.16em;font-size:.7rem;color:var(--blanco);margin-bottom:12px}
-.dia-nombre{font-size:1.4rem;font-weight:700;margin-bottom:10px}
-.dia-logo{width:min(80%,290px);margin:0 0 14px}
+/* El hueco del logo mide siempre lo mismo: la proporcion del mas alto, el
+   de Duende (360x254). Asi el texto que va debajo empieza a la misma altura
+   en las cinco tarjetas, aunque cada logo tenga su propia forma. Dentro del
+   hueco cada uno se escala sin deformarse, pegado a la izquierda y centrado
+   en vertical. El dia sin logo (Sevillanas) usa el mismo hueco. */
+/* El .dia de delante no sobra: sin el, ".bloque h3" (mas especifica) le gana
+   el margen al titulo de Sevillanas y su texto baja 8 px respecto al resto. */
+.dia .dia-logo,.dia .dia-nombre{width:min(80%,290px);aspect-ratio:360/254;margin:0 0 14px}
+.dia .dia-logo{object-fit:contain;object-position:left center}
+.dia .dia-nombre{display:flex;align-items:center;font-size:1.4rem;font-weight:700}
 .dia-lema{font-weight:500;margin-bottom:12px}
 .dia p{color:rgba(255,255,255,.92);font-size:.95rem}
 
