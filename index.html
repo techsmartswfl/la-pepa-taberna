@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="assets/css/styles.css?v=20261209a" />
+<link rel="stylesheet" href="assets/css/styles.css?v=20261209b" />
 </head>
 <body>
 
@@ -314,39 +314,46 @@
 
     <ul class="galeria">
       <li>
-        <img src="assets/img/gal-gastronomia.webp" width="1200" height="800"
-             alt="Pulpo a la gallega sobre patatas" loading="lazy" />
-        <span>Nuestra gastronomía</span>
+        <button type="button" class="g-abrir" data-grupo="gastronomia" data-titulo="Nuestra gastronomía" data-fotos="14">
+          <img src="assets/img/gal-gastronomia.webp" width="1200" height="800" alt="Pulpo a la gallega sobre patatas" loading="lazy" />
+          <span class="g-pie">Nuestra gastronomía</span>
+        </button>
       </li>
       <li>
-        <img src="assets/img/gal-eventos.webp" width="560" height="700"
-             alt="Sala montada para un evento de empresa" loading="lazy" />
-        <span>Eventos de empresa</span>
+        <button type="button" class="g-abrir" data-grupo="eventos" data-titulo="Eventos de empresa" data-fotos="1">
+          <img src="assets/img/gal-eventos.webp" width="560" height="700" alt="Sala montada para un evento de empresa" loading="lazy" />
+          <span class="g-pie">Eventos de empresa</span>
+        </button>
       </li>
       <li>
-        <img src="assets/img/gal-sevillanas.webp" width="560" height="700"
-             alt="Clientes bailando sevillanas en la taberna" loading="lazy" />
-        <span>Las sevillanas</span>
+        <button type="button" class="g-abrir" data-grupo="sevillanas" data-titulo="Las sevillanas" data-fotos="6">
+          <img src="assets/img/gal-sevillanas.webp" width="560" height="700" alt="Clientes bailando sevillanas en la taberna" loading="lazy" />
+          <span class="g-pie">Las sevillanas</span>
+        </button>
       </li>
       <li>
-        <img src="assets/img/gal-comedia.webp" width="560" height="700"
-             alt="Monólogo en directo en Noches de Comedia" loading="lazy" />
-        <span>Noches de Comedia</span>
+        <button type="button" class="g-abrir" data-grupo="comedia" data-titulo="Noches de Comedia" data-fotos="1">
+          <img src="assets/img/gal-comedia.webp" width="560" height="700" alt="Monólogo en directo en Noches de Comedia" loading="lazy" />
+          <span class="g-pie">Noches de Comedia</span>
+        </button>
       </li>
       <li>
-        <img src="assets/img/gal-sabados.webp" width="560" height="700"
-             alt="Payaso animando los Sábados en Familia" loading="lazy" />
-        <span>Sábados en familia</span>
+        <button type="button" class="g-abrir" data-grupo="sabados" data-titulo="Sábados en familia" data-fotos="1">
+          <img src="assets/img/gal-sabados.webp" width="560" height="700" alt="Payaso animando los Sábados en Familia" loading="lazy" />
+          <span class="g-pie">Sábados en familia</span>
+        </button>
       </li>
       <li>
-        <img src="assets/img/gal-duende.webp" width="560" height="700"
-             alt="Cantante y guitarrista en Noches con Duende" loading="lazy" />
-        <span>Noches con Duende</span>
+        <button type="button" class="g-abrir" data-grupo="duende" data-titulo="Noches con Duende" data-fotos="1">
+          <img src="assets/img/gal-duende.webp" width="560" height="700" alt="Cantante y guitarrista en Noches con Duende" loading="lazy" />
+          <span class="g-pie">Noches con Duende</span>
+        </button>
       </li>
       <li>
-        <img src="assets/img/gal-canas.webp" width="560" height="700"
-             alt="Clientes bailando en la terraza durante el tardeo" loading="lazy" />
-        <span>Las Cañas</span>
+        <button type="button" class="g-abrir" data-grupo="canas" data-titulo="Las Cañas" data-fotos="10">
+          <img src="assets/img/gal-canas.webp" width="560" height="700" alt="Clientes bailando en la terraza durante el tardeo" loading="lazy" />
+          <span class="g-pie">Las Cañas</span>
+        </button>
       </li>
     </ul>
   </section>
@@ -446,6 +453,15 @@
   <a class="btn" href="#formulario">Quiero abrir mi franquicia</a>
 </div>
 
-<script src="assets/js/main.js?v=20261208a"></script>
+<!-- Visor de la galeria, el mismo de las landings de Smart. La imagen
+     arranca vacia: ninguna foto de la ampliacion se descarga hasta abrirlo. -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de fotos">
+  <button class="lightbox-close" id="lbClose" aria-label="Cerrar">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Foto anterior">&#8249;</button>
+  <img class="lightbox-img" id="lbImg" src="" alt="" />
+  <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Foto siguiente">&#8250;</button>
+</div>
+
+<script src="assets/js/main.js?v=20261209b"></script>
 </body>
 </html>

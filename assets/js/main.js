@@ -42,6 +42,87 @@
     Array.prototype.forEach.call(videos, function (v) { miron.observe(v); });
   }
 
+  /* ---------- Visor de la galeria ----------
+     Mismo comportamiento que el de las landings de Smart (cerrar con la X,
+     el fondo o Escape; flechas y teclas para moverse; foco atrapado dentro),
+     con una diferencia: alli la galeria es una sola lista y aqui cada
+     casilla abre solo las fotos de su carpeta.
+
+     Las rutas se calculan a partir del grupo y del numero de fotos, asi que
+     no hay que repetir una lista aqui y en el HTML. Nada de esto se descarga
+     hasta que alguien abre el visor. */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbAntes = document.getElementById('lbPrev');
+  var lbLuego = document.getElementById('lbNext');
+  var lbCerrar = document.getElementById('lbClose');
+  var botones = document.querySelectorAll('.g-abrir');
+
+  if (lb && lbImg && botones.length) {
+    var fotos = [];      /* rutas del grupo abierto */
+    var titulo = '';
+    var actual = 0;
+    var volverA = null;  /* a donde devolver el foco al cerrar */
+
+    function trampaTab(e) {
+      var f = lb.querySelectorAll('button:not([hidden])');
+      if (!f.length) return;
+      var primero = f[0], ultimo = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+    }
+
+    function muestra(i) {
+      actual = (i + fotos.length) % fotos.length;
+      lbImg.setAttribute('src', fotos[actual]);
+      lbImg.setAttribute('alt', fotos.length > 1
+        ? titulo + ' — foto ' + (actual + 1) + ' de ' + fotos.length
+        : titulo);
+    }
+
+    function abre(boton) {
+      var grupo = boton.getAttribute('data-grupo');
+      var cuantas = parseInt(boton.getAttribute('data-fotos'), 10) || 1;
+      titulo = boton.getAttribute('data-titulo') || '';
+      fotos = [];
+      for (var i = 1; i <= cuantas; i++) {
+        fotos.push('assets/img/lb-' + grupo + '-' + (i < 10 ? '0' : '') + i + '.webp');
+      }
+      /* Un grupo de una sola foto no necesita flechas. */
+      lbAntes.hidden = lbLuego.hidden = fotos.length < 2;
+      volverA = boton;
+      muestra(0);
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('visor-abierto');
+      lbCerrar.focus();
+    }
+
+    function cierra() {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('visor-abierto');
+      /* Se vacia para que no se quede la foto cargada de fondo. */
+      lbImg.setAttribute('src', '');
+      if (volverA && volverA.focus) volverA.focus();
+    }
+
+    Array.prototype.forEach.call(botones, function (b) {
+      b.addEventListener('click', function () { abre(b); });
+    });
+    lbCerrar.addEventListener('click', cierra);
+    lbAntes.addEventListener('click', function (e) { e.stopPropagation(); muestra(actual - 1); });
+    lbLuego.addEventListener('click', function (e) { e.stopPropagation(); muestra(actual + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) cierra(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') cierra();
+      else if (e.key === 'ArrowLeft' && fotos.length > 1) muestra(actual - 1);
+      else if (e.key === 'ArrowRight' && fotos.length > 1) muestra(actual + 1);
+      else if (e.key === 'Tab') trampaTab(e);
+    });
+  }
+
   /* ---------- Formulario ----------
      PENDIENTE: de momento abre el correo del visitante con los datos ya
      escritos. Cuando haya backend (o un webhook del CRM), se sustituye este

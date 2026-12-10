@@ -42,6 +42,20 @@ esa variable y listo.
   galería. Vienen en vertical 4:5, así que las casillas también lo son y no
   hay que recortarlas; solo la primera de la galería va apaisada (3:2) y a
   todo el ancho. Si se cambia alguna, mantener la proporción.
+- **Al preparar una foto de galería hay dos cosas que vigilar**, y el script
+  que las generó (`construir.py`, fuera del repo) las contempla:
+  1. Varias originales traen **marco blanco**; se recorta automáticamente
+     mientras la línea del borde sea casi toda blanca.
+  2. Otras traen el **logo del formato quemado en la esquina de abajo**, donde
+     va el rótulo. En Comedia, Duende y Sábados se recorta un 15 % por abajo
+     para quitarlo. Si entra una foto nueva con logo abajo, hay que hacer lo
+     mismo o chocará con el texto.
+- **Cada casilla abre su propio visor** con las fotos de su carpeta: 14 en
+  gastronomía, 10 en Las Cañas, 6 en las sevillanas y 1 en el resto. El visor
+  es el mismo de las landings de Smart. Las rutas se calculan en `main.js` a
+  partir de `data-grupo` y `data-fotos` (`lb-<grupo>-NN.webp`), así que al
+  añadir fotos basta con numerarlas seguidas y subir `data-fotos`. Ninguna se
+  descarga hasta que se abre el visor.
 - **Vídeos de fondo.** La portada y las cinco tarjetas de formato llevan
   vídeo de fondo bajo un velo oscuro. Los cinco de las tarjetas no se
   descargan al abrir: `preload="none"` y sin `autoplay`; los arranca el

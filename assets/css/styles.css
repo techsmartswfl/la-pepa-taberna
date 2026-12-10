@@ -216,31 +216,46 @@ p + p{margin-top:14px}
   display:flex;align-items:flex-end;
   background:var(--rosa-claro);border-radius:var(--radio)}
 .galeria li:first-child{grid-column:1 / -1;aspect-ratio:3/2}
-.galeria img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Cada foto es un boton que abre el visor; de ahi que se reinicien los
+   estilos del navegador. El hover es el mismo de las landings de Smart:
+   la foto se acerca y cae un velo por encima. */
+.g-abrir{display:block;width:100%;height:100%;padding:0;border:0;background:#000;
+  cursor:pointer;font:inherit;color:inherit;text-align:left}
+.galeria img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease}
+.g-abrir::after{content:"";position:absolute;inset:0;z-index:1;
+  background:rgba(74,60,55,0);transition:background .3s ease}
+.g-abrir:hover img{transform:scale(1.08)}
+.g-abrir:hover::after{background:rgba(74,60,55,.18)}
 /* El degradado no es adorno: sobre una foto clara el rotulo blanco no se
    leeria. Con el, el texto se queda en 9:1 incluso sobre blanco puro. */
-.galeria span{position:relative;z-index:2;width:100%;padding:30px 14px 12px;
+.g-pie{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px 14px 12px;
   font-family:var(--titulo);font-weight:600;
   text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:var(--blanco);
   background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.75))}
 
-/* ---------- Redes sociales ---------- */
-.redes{text-align:center}
-.redes .interior > p{color:rgba(255,255,255,.9);max-width:42ch;margin:0 auto}
-.redes-botones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
-  max-width:420px;margin:24px auto 0}
-.redes-botones a{display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:11px 12px;border:1.5px solid var(--blanco);border-radius:12px;
-  background:rgba(0,0,0,.14);color:var(--blanco);font-family:var(--titulo);
-  text-align:left;line-height:1.2;text-decoration:none;
-  transition:background .2s ease,color .2s ease,transform .2s ease}
-.redes-botones a:hover{background:var(--blanco);color:var(--tinta);transform:translateY(-2px)}
-.redes-botones small{display:block;font-size:.58rem;font-weight:500;letter-spacing:.08em;
-  text-transform:uppercase;color:rgba(255,255,255,.8)}
-.redes-botones a:hover small{color:var(--tinta);opacity:.85}
-.redes-botones b{display:block;font-size:.9rem;font-weight:700}
-.redes-botones .ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;
-  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- Visor de fotos ---------- */
+/* Mismo visor que en las landings de Smart, con el fondo en el tono de
+   La Pepa: pantalla completa, cerrar arriba a la derecha, flechas redondas
+   a los lados y la foto centrada sin recortar. */
+.lightbox{position:fixed;inset:0;z-index:400;
+  background:rgba(20,14,12,.95);display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .3s ease}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox-img{max-width:90vw;max-height:86vh;object-fit:contain;border-radius:8px}
+.lightbox-close{position:absolute;top:18px;right:20px;width:44px;height:44px;
+  background:rgba(255,255,255,.12);border:0;border-radius:50%;
+  color:#fff;font-size:1.9rem;line-height:1;cursor:pointer;transition:background .2s ease}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);
+  width:52px;height:52px;background:rgba(255,255,255,.12);border:0;border-radius:50%;
+  color:#fff;font-size:2.2rem;line-height:1;cursor:pointer;transition:background .2s ease}
+.lightbox-close:hover,.lightbox-nav:hover{background:rgba(255,255,255,.25)}
+.lightbox-prev{left:14px}
+.lightbox-next{right:14px}
+/* Los grupos de una sola foto no necesitan flechas. */
+.lightbox-nav[hidden]{display:none}
+/* Con el visor abierto, la pagina de detras no debe poder moverse. */
+body.visor-abierto{overflow:hidden}
 
 /* ---------- Formulario ---------- */
 .bloque-form{background:var(--rosa-claro);border-radius:var(--radio-g);
