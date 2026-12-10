@@ -38,10 +38,10 @@ esa variable y listo.
 
 ## Pendientes
 
-- **Faltan fotos** en dos sitios, con el hueco ya maquetado: la galería
-  (sección 8) y tres de los cuatro sabores — *Frituras andaluzas* ya está
-  puesta; faltan ibéricos, para compartir y postres. Los huecos son 4:5, el
-  formato en que vienen las fotos, así que entran sin recortar.
+- **Las fotos ya están puestas**, las cuatro de los sabores y las siete de la
+  galería. Vienen en vertical 4:5, así que las casillas también lo son y no
+  hay que recortarlas; solo la primera de la galería va apaisada (3:2) y a
+  todo el ancho. Si se cambia alguna, mantener la proporción.
 - **Vídeos de fondo.** La portada y las cinco tarjetas de formato llevan
   vídeo de fondo bajo un velo oscuro. Los cinco de las tarjetas no se
   descargan al abrir: `preload="none"` y sin `autoplay`; los arranca el
