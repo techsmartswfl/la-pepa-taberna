@@ -257,6 +257,24 @@ p + p{margin-top:14px}
 /* Con el visor abierto, la pagina de detras no debe poder moverse. */
 body.visor-abierto{overflow:hidden}
 
+/* ---------- Redes sociales ---------- */
+.redes{text-align:center}
+.redes .interior > p{color:rgba(255,255,255,.9);max-width:42ch;margin:0 auto}
+.redes-botones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+  max-width:420px;margin:24px auto 0}
+.redes-botones a{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:11px 12px;border:1.5px solid var(--blanco);border-radius:12px;
+  background:rgba(0,0,0,.14);color:var(--blanco);font-family:var(--titulo);
+  text-align:left;line-height:1.2;text-decoration:none;
+  transition:background .2s ease,color .2s ease,transform .2s ease}
+.redes-botones a:hover{background:var(--blanco);color:var(--tinta);transform:translateY(-2px)}
+.redes-botones small{display:block;font-size:.58rem;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(255,255,255,.8)}
+.redes-botones a:hover small{color:var(--tinta);opacity:.85}
+.redes-botones b{display:block;font-size:.9rem;font-weight:700}
+.redes-botones .ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 /* ---------- Formulario ---------- */
 .bloque-form{background:var(--rosa-claro);border-radius:var(--radio-g);
   margin:30px auto;max-width:780px;padding:36px 22px}
