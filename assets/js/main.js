@@ -197,6 +197,70 @@
       ok.hidden = false;
       ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+
+    /* Aviso para el contador (abajo del todo). Va por evento y no por
+       llamada directa para que el formulario no dependa de el: si el
+       bloque del contador no esta, aqui no pasa nada. */
+    try {
+      form.dispatchEvent(new CustomEvent('lapepa:enviado'));
+    } catch (e) { /* el contador nunca debe romper el envio */ }
+
     form.reset();
   });
+})();
+
+
+/* ============================================================
+   Contador de la landing
+   Reporta al Worker de Smart Kitchens (/api/ev), que es donde esta la
+   base de datos y el panel: https://www.smartkitchensandclosets.com/statistics
+   (seccion "Taberna La Pepa"). Si algun dia La Pepa tiene Worker propio,
+   solo hay que cambiar ENDPOINT.
+
+   Tres eventos:
+     view      alguien abre la pagina
+     form-ini  escribe en el primer campo del formulario (una vez por visita)
+     form      lo envia y pasa la validacion
+
+   El id del visitante es aleatorio y vive solo en este navegador: sirve
+   para no contar diez veces a la misma persona, no identifica a nadie.
+   ============================================================ */
+(function () {
+  'use strict';
+  var SITIO = 'lapepa';
+  var ENDPOINT = 'https://www.smartkitchensandclosets.com/api/ev';
+
+  if (!navigator.sendBeacon) return;
+
+  var id;
+  try {
+    id = localStorage.getItem('lapepa-vid');
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+         : String(Date.now()) + String(Math.random()).slice(2, 10);
+      localStorage.setItem('lapepa-vid', id);
+    }
+  } catch (e) {
+    id = String(Date.now()) + String(Math.random()).slice(2, 10);
+  }
+
+  function avisa(tipo) {
+    try {
+      var cuerpo = JSON.stringify({
+        site: SITIO, type: tipo, visitor: id,
+        ref: (document.referrer || '').slice(0, 160)
+      });
+      /* text/plain a proposito: evita el preflight de CORS, que sendBeacon no hace. */
+      navigator.sendBeacon(ENDPOINT, new Blob([cuerpo], { type: 'text/plain;charset=UTF-8' }));
+    } catch (e) { /* el contador nunca debe romper la pagina */ }
+  }
+
+  avisa('view');
+
+  var form = document.getElementById('formFranquicia');
+  if (!form) return;
+
+  /* once:true para contar una sola vez a quien empieza a rellenar. */
+  form.addEventListener('input', function () { avisa('form-ini'); }, { once: true });
+  form.addEventListener('lapepa:enviado', function () { avisa('form'); });
 })();
