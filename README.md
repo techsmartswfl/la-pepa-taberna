@@ -25,9 +25,18 @@ tabernalapepa.es:
 | SecondaryColor | `#d9c5c9` · Shade2 `#d9c9c5` |
 | Texto | `#323335` · suave `#848586` |
 | Fondo oscuro | `#4a3c37` (café, a petición del cliente) |
+| Dorado | `#d49a44` (muestreado del logo de *Franquicias*) |
 | Titulares | Poppins 600/700 |
 | Cuerpo | Roboto 400/700 |
 | Botones | negros, píldora |
+
+**Los acentos van en dorado, no en rosa.** El `SecondaryColor` del sitio
+(`#d9c5c9`) se quedó solo como fondo suave de tarjetas y formulario; la chapa
+del vídeo y el trazo de rotulador de los titulares usan `--dorado: #d49a44`,
+sacado del propio logo de *Franquicias* (sus tonos van de `#ae7830` a
+`#e4a24e`). Con la tinta encima da **5,04:1**, así que vale también para
+texto normal. Las palabras resaltadas dentro del texto (`.resalte`) usan el
+café de las franjas con texto blanco: **10,4:1**.
 
 **Una desviación deliberada:** su malva con texto blanco da **2,76:1** de
 contraste, por debajo del mínimo de WCAG (4,5:1 texto normal, 3:1 grande). Como
