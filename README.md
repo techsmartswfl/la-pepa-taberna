@@ -51,7 +51,7 @@ esa variable y listo.
      para quitarlo. Si entra una foto nueva con logo abajo, hay que hacer lo
      mismo o chocará con el texto.
 - **Cada casilla abre su propio visor** con las fotos de su carpeta: 14 en
-  gastronomía, 10 en Las Cañas, 6 en las sevillanas y 1 en el resto. El visor
+  gastronomía, 8 en Las Cañas, 6 en las sevillanas y 1 en el resto. El visor
   es el mismo de las landings de Smart. Las rutas se calculan en `main.js` a
   partir de `data-grupo` y `data-fotos` (`lb-<grupo>-NN.webp`), así que al
   añadir fotos basta con numerarlas seguidas y subir `data-fotos`. Ninguna se
@@ -70,9 +70,11 @@ esa variable y listo.
 - El **vídeo de presentación** ya está puesto: `assets/video/intro.mp4`,
   minuto y medio con audio, 8,9 MB desde un original de 140 MB. Lleva
   `preload="none"`, así que no se descarga hasta que alguien le da al play.
-- **Falta un logo de formato:** *Sevillanas de La Pepa*. Ese día se muestra
-  con tipografía; los otros cuatro (Comedia, Sábados en Familia, Duende,
-  Cañas) ya llevan su logo.
+- **Falta un logo de formato:** *Sevillanas de La Pepa*. Mientras tanto ese
+  día lleva un rótulo tipográfico (`.dia-rotulo`) que imita el peso de los
+  otros logos: «JUEVES DE / SEVILLANAS». Como ya dice el día, el `.dia-cuando`
+  de esa tarjeta se deja invisible pero ocupando su hueco, para que las cinco
+  sigan alineadas. Al poner el logo de verdad, se quita la clase y vuelve.
 - **Destino del formulario.** Hoy abre el correo del visitante con los datos
   rellenados, a `franquicias@tabernalapepa.es`, que es **una suposición**:
   confirmar la dirección antes de publicar o se pierden los leads. Lo suyo sería

@@ -61,6 +61,19 @@ h3{font-size:1.02rem;font-weight:600}
 
 p + p{margin-top:14px}
 
+/* Titulares partidos a mano en dos lineas, para que el corte caiga donde
+   toca y no donde quepa. */
+/* 55 caracteres no caben en dos lineas a ancho de movil con el tamano
+   normal de h2, asi que este titular escala algo mas abajo. En pantalla
+   grande recupera el tamano de los demas. */
+.titulo-centrado{text-align:center;font-size:clamp(1.02rem,4.35vw,1.9rem)}
+.titulo-centrado span,.titulo-doble span{display:block}
+/* La segunda linea va subrayada con un trazo de rotulador. El texto sigue
+   en tinta sobre el rosa: 7,5:1, asi que no pierde legibilidad. */
+.titulo-realce{position:relative;isolation:isolate;width:fit-content}
+.titulo-realce::after{content:"";position:absolute;left:-5px;right:-5px;bottom:.1em;
+  height:.52em;z-index:-1;background:var(--rosa);border-radius:4px}
+
 .kicker{font-family:var(--titulo);font-weight:600;text-transform:uppercase;
   letter-spacing:.18em;font-size:.72rem;color:var(--tinta-suave);margin-bottom:10px}
 
@@ -75,7 +88,18 @@ p + p{margin-top:14px}
 /* El fondo y el ancho los pone la clase .malva de la seccion; aqui solo se
    quita el hueco de arriba, que ya lo da el borde de la seccion anterior. */
 .video-intro{padding-top:34px;padding-bottom:34px;text-align:center}
-.video-titulo{margin-bottom:18px}
+.video-titulo{margin-bottom:20px}
+/* El titulo va dentro de una chapa clara con el boton de play: sobre el
+   cafe es lo primero que se ve y deja claro que hay algo que reproducir. */
+.video-chapa{display:inline-flex;align-items:center;gap:11px;
+  padding:12px 24px 12px 16px;border-radius:999px;
+  background:var(--rosa);color:var(--tinta);
+  box-shadow:0 8px 22px rgba(0,0,0,.3);
+  font-size:clamp(1rem,4.2vw,1.35rem);line-height:1.2}
+.video-play{width:30px;height:30px;flex:none;fill:none;stroke:var(--tinta);
+  stroke-width:1.7;stroke-linejoin:round;animation:late 2s ease-in-out infinite}
+.video-play polygon{fill:var(--tinta);stroke:none}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 /* Controles nativos a proposito: el video dura minuto y medio y conviene
    poder pausar, buscar y ponerlo a pantalla completa. */
 .video-pepa{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radio);
@@ -168,23 +192,37 @@ p + p{margin-top:14px}
 .dia .dia-logo,.dia .dia-nombre{width:min(80%,290px);aspect-ratio:360/254;margin:0 0 14px}
 .dia .dia-logo{object-fit:contain;object-position:left center}
 .dia .dia-nombre{display:flex;align-items:center;font-size:1.4rem;font-weight:700}
+/* Provisional: imita el peso de los logos de los otros dias hasta que
+   llegue el de Sevillanas. Al sustituirlo por la imagen, se puede borrar. */
+.dia .dia-rotulo{flex-direction:column;justify-content:center;align-items:flex-start;
+  gap:3px;text-transform:uppercase;line-height:.92}
+/* Ocupa su sitio pero no se ve: asi las cinco tarjetas siguen alineadas. */
+.dia-cuando-hueco{visibility:hidden}
+.dia-rotulo-arriba{font-size:clamp(.92rem,3.4vw,1.15rem);font-weight:600;letter-spacing:.16em}
+.dia-rotulo-grande{font-size:clamp(2rem,8.6vw,2.8rem);font-weight:700;letter-spacing:-.015em}
 .dia-lema{font-weight:500;margin-bottom:12px}
 .dia p{color:rgba(255,255,255,.92);font-size:.95rem}
 
 /* ---------- Diferenciales ---------- */
-.numerada{counter-reset:n;margin-top:22px}
-.numerada li{counter-increment:n;position:relative;padding:20px 0 20px 54px;
-  border-bottom:1px solid var(--rosa-claro)}
-.numerada li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:19px;
-  font-family:var(--titulo);font-weight:700;font-size:1.4rem;color:var(--malva)}
+/* Cada motivo en su tarjeta, con el numero en una chapa. Antes era una
+   lista separada por lineas y se leia como relleno. */
+.numerada{counter-reset:n;display:grid;gap:14px;margin-top:24px}
+.numerada li{counter-increment:n;position:relative;
+  padding:22px 22px 22px 68px;border-radius:var(--radio-g);
+  background:var(--rosa-claro);border:1px solid transparent;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+/* El numero va en su chapa, no detras del texto: de fondo se pisaba con las
+   ultimas lineas del parrafo. Cafe con numero blanco, 9,9:1. */
+.numerada li::before{content:counter(n,decimal-leading-zero);position:absolute;
+  left:20px;top:22px;width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:var(--cafe-fondo);color:var(--blanco);
+  font-family:var(--titulo);font-weight:700;font-size:.84rem}
+.numerada li:hover{transform:translateY(-3px);border-color:var(--malva);
+  box-shadow:0 10px 24px rgba(74,60,55,.16)}
 .numerada h3{margin:0 0 6px}
-.numerada p{color:var(--tinta-suave);font-size:.95rem}
-
-/* ---------- Que ofrece ---------- */
-.tarjetas{display:grid;gap:12px;margin-top:22px}
-.tarjetas li{padding:18px 20px;background:var(--rosa-claro);border-radius:var(--radio)}
-.tarjetas h3{margin:0 0 6px}
-.tarjetas p{color:#4a4547;font-size:.93rem}
+/* #4a4547 sobre el rosa da 5,9:1; el gris suave de antes no llegaba. */
+.numerada p{color:#4a4547;font-size:.95rem}
 
 /* ---------- El camino ---------- */
 .pasos{counter-reset:p;margin-top:22px}
@@ -327,6 +365,8 @@ form{margin-top:24px}
 @media (prefers-reduced-motion:reduce){
   .btn:hover{transform:none}
   .redes-botones a:hover{transform:none}
+  .numerada li:hover{transform:none}
+  .video-play{animation:none}
 }
 
 /* ---------- Pantallas grandes ---------- */
@@ -335,7 +375,7 @@ form{margin-top:24px}
   .hero-botones{flex-direction:row;justify-content:center}
   .bloque{padding:64px 24px}
   .malva{padding-left:24px;padding-right:24px}
-  .tarjetas{grid-template-columns:repeat(2,1fr)}
+  .numerada{grid-template-columns:repeat(2,1fr)}
   .galeria{grid-template-columns:repeat(3,1fr)}
   .galeria li:first-child{grid-column:1 / -1}
   .bloque-form{padding:42px 38px}

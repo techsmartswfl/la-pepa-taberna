@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="assets/css/styles.css?v=20261209c" />
+<link rel="stylesheet" href="assets/css/styles.css?v=20261214a" />
 </head>
 <body>
 
@@ -50,7 +50,10 @@
 
   <!-- ============ 2. DESCUBRE ============ -->
   <section class="bloque">
-    <h2>Más que una taberna, una experiencia con identidad propia</h2>
+    <h2 class="titulo-centrado">
+      <span>Más que una taberna,</span>
+      <span>una experiencia con identidad propia</span>
+    </h2>
     <p>
       Nacimos en Parla con una idea clara: llevar la esencia de Andalucía a la mesa.
       ¡Aquí la hostelería no es servir platos!
@@ -69,7 +72,14 @@
        hasta que alguien le da al play. Hasta entonces solo se ve el poster. -->
   <section class="bloque malva video-intro">
    <div class="interior">
-     <h2 class="video-titulo">Dale al play y conócenos</h2>
+     <h2 class="video-titulo">
+       <span class="video-chapa">
+         <svg class="video-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+           <circle cx="12" cy="12" r="10" /><polygon points="10 8 16 12 10 16" />
+         </svg>
+         ¡Dale al play y conócenos!
+       </span>
+     </h2>
      <video class="video-pepa" controls playsinline preload="none"
             poster="assets/video/intro-poster.jpg">
        <source src="assets/video/intro.mp4" type="video/mp4" />
@@ -132,8 +142,15 @@
              poster="assets/video/dia-sevillanas.jpg" aria-hidden="true" tabindex="-1">
         <source src="assets/video/dia-sevillanas.mp4" type="video/mp4" />
       </video>
-      <p class="dia-cuando">Jueves</p>
-      <h3 class="dia-nombre">Sevillanas de La Pepa</h3>
+      <!-- El dia no se pinta aqui porque el rotulo provisional ya dice
+           "Jueves de". Se deja el hueco para que el texto de esta tarjeta
+           arranque a la misma altura que el de las otras cuatro. Cuando
+           llegue el logo de Sevillanas, se le quita la clase y vuelve. -->
+      <p class="dia-cuando dia-cuando-hueco" aria-hidden="true">Jueves</p>
+      <h3 class="dia-nombre dia-rotulo">
+        <span class="dia-rotulo-arriba">Jueves de</span>
+        <span class="dia-rotulo-grande">Sevillanas</span>
+      </h3>
       <p class="dia-lema">Gastronomía, tradición y alegría andaluza.</p>
       <p>
         Comidas y cenas con el ambiente lleno de música, y clases gratuitas de sevillanas sobre
@@ -202,7 +219,10 @@
   <!-- ============ 5. POR QUÉ ELEGIRNOS ============ -->
   <section class="bloque" id="modelo">
     <p class="kicker">Por qué elegirnos</p>
-    <h2>Un concepto diferente. Una marca con personalidad.</h2>
+    <h2 class="titulo-doble">
+      <span>Un concepto diferente.</span>
+      <span class="titulo-realce">Una marca con personalidad.</span>
+    </h2>
     <p>
       En un mercado cada vez más competitivo, diferenciarse es lo que sostiene un negocio. La
       Pepa une cocina, entretenimiento y experiencias temáticas bajo una misma identidad.
@@ -230,47 +250,6 @@
         <p>Pensado para llevar la esencia de La Pepa a nuevos mercados y ciudades.</p>
       </li>
     </ol>
-  </section>
-
-  <!-- ============ 6. QUÉ OFRECE LA FRANQUICIA ============ -->
-  <section class="bloque">
-    <p class="kicker">Qué ofrece la franquicia</p>
-    <h2>No empieces desde cero</h2>
-    <p>
-      Te acompañamos en cada etapa del proyecto, con las herramientas y el conocimiento para
-      desarrollar tu establecimiento.
-    </p>
-
-    <ul class="tarjetas">
-      <li>
-        <h3>Acompañamiento inicial</h3>
-        <p>Asesoramiento en las primeras fases y planificación de la apertura.</p>
-      </li>
-      <li>
-        <h3>Identidad de marca</h3>
-        <p>Acceso a la identidad corporativa, la imagen y la filosofía de La Pepa.</p>
-      </li>
-      <li>
-        <h3>Modelo gastronómico</h3>
-        <p>La propuesta culinaria, la carta y los estándares de presentación.</p>
-      </li>
-      <li>
-        <h3>Formación y operativa</h3>
-        <p>Preparación para el servicio y la gestión diaria del local.</p>
-      </li>
-      <li>
-        <h3>Marketing y comunicación</h3>
-        <p>Estrategia, promociones, redes sociales y acciones comerciales.</p>
-      </li>
-      <li>
-        <h3>Programación de experiencias</h3>
-        <p>Cómo desarrollar los formatos de entretenimiento que caracterizan a La Pepa.</p>
-      </li>
-      <li>
-        <h3>Acompañamiento continuo</h3>
-        <p>Apoyo durante la gestión del negocio, conforme al programa de franquicia.</p>
-      </li>
-    </ul>
   </section>
 
   <!-- ============ 7. EL CAMINO ============ -->
@@ -315,7 +294,7 @@
     <ul class="galeria">
       <li>
         <button type="button" class="g-abrir" data-grupo="gastronomia" data-titulo="Nuestra gastronomía" data-fotos="14">
-          <img src="assets/img/gal-gastronomia.webp" width="1200" height="800" alt="Pulpo a la gallega sobre patatas" loading="lazy" />
+          <img src="assets/img/gal-gastronomia.webp" width="1200" height="800" alt="Pulpo a la gallega sobre una base de tomate aliñado" loading="lazy" />
           <span class="g-pie">Nuestra gastronomía</span>
         </button>
       </li>
@@ -327,7 +306,7 @@
       </li>
       <li>
         <button type="button" class="g-abrir" data-grupo="sevillanas" data-titulo="Las sevillanas" data-fotos="6">
-          <img src="assets/img/gal-sevillanas.webp" width="560" height="700" alt="Clientes bailando sevillanas en la taberna" loading="lazy" />
+          <img src="assets/img/gal-sevillanas.webp" width="560" height="700" alt="Clientes bailando sevillanas en la terraza" loading="lazy" />
           <span class="g-pie">Las sevillanas</span>
         </button>
       </li>
@@ -350,8 +329,8 @@
         </button>
       </li>
       <li>
-        <button type="button" class="g-abrir" data-grupo="canas" data-titulo="Las Cañas" data-fotos="10">
-          <img src="assets/img/gal-canas.webp" width="560" height="700" alt="Clientes bailando en la terraza durante el tardeo" loading="lazy" />
+        <button type="button" class="g-abrir" data-grupo="canas" data-titulo="Las Cañas" data-fotos="8">
+          <img src="assets/img/gal-canas.webp" width="560" height="700" alt="Guitarrista cantando en directo durante el tardeo" loading="lazy" />
           <span class="g-pie">Las Cañas</span>
         </button>
       </li>
