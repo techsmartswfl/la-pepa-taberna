@@ -129,9 +129,10 @@
      bloque por un fetch y se deja el correo como respaldo, igual que en los
      otros sitios.
 
-     OJO: esta direccion es una suposicion. Hay que confirmarla con el
-     cliente antes de publicar, o los leads se pierden. */
-  var CORREO = 'franquicias@tabernalapepa.es';
+     Por ahora los leads van solo a Smart. Cuando el cliente confirme su
+     buzon, se añade 'info@tabernalapepa.es' a la lista (el mailto admite
+     varias direcciones separadas por comas). */
+  var CORREO = 'marketing@smartswfl.com';
 
   var form = document.getElementById('formFranquicia');
   var error = document.getElementById('formError');

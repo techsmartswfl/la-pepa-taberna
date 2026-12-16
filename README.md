@@ -45,6 +45,16 @@ secciones usan `--malva-fondo: #7d7175`, el mismo tono más profundo, que da
 **4,68:1**. Si se prefiere fidelidad exacta a costa de legibilidad, se cambia
 esa variable y listo.
 
+**Texto corrido justificado.** Todos los párrafos de contenido van
+`text-align:justify` con `hyphens:auto`: sin partir palabras, justificar en una
+columna de móvil abre ríos de espacio entre palabras. Los títulos, los
+`.kicker` y los campos del formulario se quedan sin justificar.
+
+**La frase «¡Aquí la hostelería no es servir platos!» va en su propia línea**
+(`.frase-suelta`) con `white-space:nowrap`, porque tiene que leerse de una
+pieza. El tamaño es un `clamp()` atado al ancho de pantalla: medido, ocupa
+251 px de los 265 disponibles a 320 de ancho, que es lo más estrecho que se ve.
+
 ## Pendientes
 
 - **Las fotos ya están puestas**, las cuatro de los sabores y las siete de la
@@ -80,14 +90,17 @@ esa variable y listo.
   minuto y medio con audio, 8,9 MB desde un original de 140 MB. Lleva
   `preload="none"`, así que no se descarga hasta que alguien le da al play.
 - **Falta un logo de formato:** *Sevillanas de La Pepa*. Mientras tanto ese
-  día lleva un rótulo tipográfico (`.dia-rotulo`) que imita el peso de los
-  otros logos: «JUEVES DE / SEVILLANAS». Como ya dice el día, el `.dia-cuando`
-  de esa tarjeta se deja invisible pero ocupando su hueco, para que las cinco
-  sigan alineadas. Al poner el logo de verdad, se quita la clase y vuelve.
+  día lleva un rótulo tipográfico (`.dia-rotulo`) con la palabra «SEVILLANAS»
+  al peso de los otros logos; el día («Jueves») va arriba en su `.dia-cuando`,
+  igual que en las otras cuatro tarjetas. El rótulo ocupa el mismo hueco que
+  los logos (`aspect-ratio:360/254`) para que el texto de las cinco arranque a
+  la misma altura. Al llegar el logo, se sustituye por un `<img class="dia-logo">`.
 - **Destino del formulario.** Hoy abre el correo del visitante con los datos
-  rellenados, a `franquicias@tabernalapepa.es`, que es **una suposición**:
-  confirmar la dirección antes de publicar o se pierden los leads. Lo suyo sería
-  enviarlo a un backend o al CRM.
+  rellenados, a `marketing@smartswfl.com`. Falta añadir
+  `info@tabernalapepa.es` cuando el cliente confirme ese buzón (el `mailto:`
+  admite varias direcciones separadas por comas). Lo suyo sería enviarlo a un
+  backend o al CRM, y así el evento `form` del contador contaría entregas
+  reales y no intenciones.
 - **Dónde se publica.** Su web está hecha en **Jimdo Dolphin**, que no admite
   subir páginas HTML propias. Esta landing necesita hosting aparte (por ejemplo
   un subdominio tipo `franquicias.tabernalapepa.es`) o habría que rehacerla

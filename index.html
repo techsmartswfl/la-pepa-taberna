@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="assets/css/styles.css?v=20261214b" />
+<link rel="stylesheet" href="assets/css/styles.css?v=20261216a" />
 </head>
 <body>
 
@@ -56,13 +56,15 @@
     </h2>
     <p>
       Nacimos en Parla con una idea clara: llevar la esencia de Andalucía a la mesa.
-      <mark class="resalte">¡Aquí la hostelería no es servir platos!</mark>
     </p>
+    <!-- Linea suelta a proposito: el resaltado tiene que caber de una pieza,
+         asi que va centrado y con su propio tamaño. -->
+    <p class="frase-suelta"><mark class="resalte">¡Aquí la hostelería no es servir platos!</mark></p>
     <p>
       Es cocina tradicional, música en directo y hospitalidad del sur. Es dar motivos para
       volver. Y ahora queremos llevarlo a nuevas ciudades, <mark class="resalte">contigo</mark>.
     </p>
-    <p class="destacada">Un poco de sur para no perder el norte.</p>
+    <p class="destacada destacada-caja">Un poco de sur para no perder el norte.</p>
   </section>
 
   <!-- ============ VIDEO DE PRESENTACION ============
@@ -73,7 +75,7 @@
   <section class="bloque malva video-intro">
    <div class="interior">
      <h2 class="video-titulo">
-       <span class="video-chapa">
+       <span class="chapa">
          <svg class="video-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
            <circle cx="12" cy="12" r="10" /><polygon points="10 8 16 12 10 16" />
          </svg>
@@ -90,7 +92,7 @@
 
   <!-- ============ 3. GASTRONOMÍA ============ -->
   <section class="bloque">
-    <h2>El auténtico sabor de Andalucía en cada mesa</h2>
+    <h2 class="centrado">El auténtico sabor de Andalucía en cada mesa</h2>
     <p>
       Recetas inspiradas en los sabores del sur, con producto seleccionado y una presentación
       pensada para compartir.
@@ -142,15 +144,12 @@
              poster="assets/video/dia-sevillanas.jpg" aria-hidden="true" tabindex="-1">
         <source src="assets/video/dia-sevillanas.mp4" type="video/mp4" />
       </video>
-      <!-- El dia no se pinta aqui porque el rotulo provisional ya dice
-           "Jueves de". Se deja el hueco para que el texto de esta tarjeta
-           arranque a la misma altura que el de las otras cuatro. Cuando
-           llegue el logo de Sevillanas, se le quita la clase y vuelve. -->
-      <p class="dia-cuando dia-cuando-hueco" aria-hidden="true">Jueves</p>
-      <h3 class="dia-nombre dia-rotulo">
-        <span class="dia-rotulo-arriba">Jueves de</span>
-        <span class="dia-rotulo-grande">Sevillanas</span>
-      </h3>
+      <p class="dia-cuando">Jueves</p>
+      <!-- Rotulo provisional hasta que llegue el logo de Sevillanas. Ocupa el
+           mismo hueco que los logos de las otras tarjetas para que el texto de
+           las cinco arranque a la misma altura. Cuando llegue el logo, esto se
+           cambia por un <img class="dia-logo"> y listo. -->
+      <h3 class="dia-nombre dia-rotulo">Sevillanas</h3>
       <p class="dia-lema">Gastronomía, tradición y alegría andaluza.</p>
       <p>
         Comidas y cenas con el ambiente lleno de música, y clases gratuitas de sevillanas sobre
@@ -256,7 +255,7 @@
   <section class="bloque malva">
    <div class="interior">
     <p class="kicker">El camino</p>
-    <h2>Tu proyecto puede comenzar aquí</h2>
+    <h2 class="titulo-chapa"><span class="chapa">¡Tu proyecto puede comenzar aquí!</span></h2>
 
     <ol class="pasos">
       <li>
@@ -342,15 +341,28 @@
        las landings de Smart: se rellenan al pasar el cursor. -->
   <section class="bloque malva redes">
    <div class="interior">
-    <h2>Síguenos en Instagram y TikTok</h2>
-    <p>El día a día de La Pepa: los platos, la música y las noches que no salen en ningún sitio más.</p>
+    <h2>Nuestra gastronomía, nuestra música, nuestros eventos y el desarrollo de nuestra marca.</h2>
     <div class="redes-botones">
       <a href="https://www.instagram.com/taberna.lapepa/" target="_blank" rel="noopener">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <!-- El degradado de Instagram, de abajo-izquierda a arriba-derecha. -->
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="deg-ig" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/>
+            <stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/>
+          </linearGradient></defs>
+          <g stroke="url(#deg-ig)"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></g>
+        </svg>
         <span><small>Síguenos en</small><b>Instagram</b></span>
       </a>
       <a href="https://www.tiktok.com/@taberna.lapepa" target="_blank" rel="noopener">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        <!-- La nota de TikTok, tres veces: cian arriba-izquierda, rojo
+             abajo-derecha y encima la principal, que sigue el color del boton
+             (blanca sobre el cafe, oscura al pasar el cursor). -->
+        <svg class="ico ico-relleno" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="#25f4ee" transform="translate(-1.1,-1)" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12v-3.2a5.8 5.8 0 0 0-.78-.05 5.79 5.79 0 1 0 5.79 5.79V9.01a7.35 7.35 0 0 0 4.29 1.38V7.3a4.28 4.28 0 0 1-3.34-1.48z"/>
+          <path fill="#fe2c55" transform="translate(1.1,1)" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12v-3.2a5.8 5.8 0 0 0-.78-.05 5.79 5.79 0 1 0 5.79 5.79V9.01a7.35 7.35 0 0 0 4.29 1.38V7.3a4.28 4.28 0 0 1-3.34-1.48z"/>
+          <path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12v-3.2a5.8 5.8 0 0 0-.78-.05 5.79 5.79 0 1 0 5.79 5.79V9.01a7.35 7.35 0 0 0 4.29 1.38V7.3a4.28 4.28 0 0 1-3.34-1.48z"/>
+        </svg>
         <span><small>Síguenos en</small><b>TikTok</b></span>
       </a>
     </div>
@@ -359,7 +371,7 @@
 
   <!-- ============ 9. FORMULARIO ============ -->
   <section class="bloque bloque-form" id="formulario">
-    <h2>¿Quieres llevar La Pepa a tu ciudad?</h2>
+    <h2 class="centrado">¿Quieres llevar La Pepa a tu ciudad?</h2>
     <p>
       Déjanos tus datos y nuestro equipo se pondrá en contacto contigo para darte toda la
       información.
@@ -411,7 +423,7 @@
 
 <footer class="pie">
   <img src="assets/img/logo-franquicias.webp" width="1100" height="1079" alt="Taberna La Pepa · Franquicias" loading="lazy" />
-  <p class="pie-lema">Taberna La Pepa. Un poco de sur para no perder el norte.</p>
+  <p class="pie-lema">Un poco de sur para no perder el norte.</p>
   <p class="pie-datos">
     <a href="https://maps.app.goo.gl/BNwTezEPgdHo4W728" target="_blank" rel="noopener">Calle Felipe II, 23 · Parla, Madrid</a><br />
     <a href="tel:+34918634599">918 634 599</a>
@@ -441,6 +453,6 @@
   <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Foto siguiente">&#8250;</button>
 </div>
 
-<script src="assets/js/main.js?v=20261214a"></script>
+<script src="assets/js/main.js?v=20261216a"></script>
 </body>
 </html>
