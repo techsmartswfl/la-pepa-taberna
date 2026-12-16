@@ -57,6 +57,10 @@
   var lbLuego = document.getElementById('lbNext');
   var lbCerrar = document.getElementById('lbClose');
   var botones = document.querySelectorAll('.g-abrir');
+  /* Al reordenar una galeria, un archivo cambia de contenido sin cambiar
+     de nombre; esta version evita que el navegador saque la foto vieja de
+     la cache. Subirla cada vez que se reordenen o reemplacen fotos. */
+  var VER_FOTOS = '20261216';
 
   if (lb && lbImg && botones.length) {
     var fotos = [];      /* rutas del grupo abierto */
@@ -86,7 +90,8 @@
       titulo = boton.getAttribute('data-titulo') || '';
       fotos = [];
       for (var i = 1; i <= cuantas; i++) {
-        fotos.push('assets/img/lb-' + grupo + '-' + (i < 10 ? '0' : '') + i + '.webp');
+        fotos.push('assets/img/lb-' + grupo + '-' + (i < 10 ? '0' : '') + i +
+                   '.webp?v=' + VER_FOTOS);
       }
       /* Un grupo de una sola foto no necesita flechas. */
       lbAntes.hidden = lbLuego.hidden = fotos.length < 2;

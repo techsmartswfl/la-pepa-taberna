@@ -84,7 +84,7 @@ dos caminos suman un único evento.
 ## Pendientes
 
 - **Las fotos ya están puestas**, las cuatro de los sabores y las siete de la
-  galería. Vienen en vertical 4:5, así que las casillas también lo son y no
+  galería (53 en total contando las de los visores). Vienen en vertical 4:5, así que las casillas también lo son y no
   hay que recortarlas; solo la primera de la galería va apaisada (3:2) y a
   todo el ancho. Si se cambia alguna, mantener la proporción.
 - **Al preparar una foto de galería hay dos cosas que vigilar**, y el script
@@ -95,12 +95,21 @@ dos caminos suman un único evento.
      va el rótulo. En Comedia, Duende y Sábados se recorta un 15 % por abajo
      para quitarlo. Si entra una foto nueva con logo abajo, hay que hacer lo
      mismo o chocará con el texto.
-- **Cada casilla abre su propio visor** con las fotos de su carpeta: 14 en
-  gastronomía, 8 en Las Cañas, 6 en las sevillanas y 1 en el resto. El visor
-  es el mismo de las landings de Smart. Las rutas se calculan en `main.js` a
-  partir de `data-grupo` y `data-fotos` (`lb-<grupo>-NN.webp`), así que al
-  añadir fotos basta con numerarlas seguidas y subir `data-fotos`. Ninguna se
-  descarga hasta que se abre el visor.
+- **Cada casilla abre su propio visor** con las fotos de su carpeta: 19 en
+  gastronomía, 8 en Las Cañas y en Sábados en Familia, 7 en Noches de
+  Comedia, 6 en las sevillanas, 4 en Noches con Duende y 1 en Eventos. El
+  visor es el mismo de las landings de Smart. Las rutas se calculan en
+  `main.js` a partir de `data-grupo` y `data-fotos` (`lb-<grupo>-NN.webp`),
+  así que al añadir fotos basta con numerarlas seguidas y subir
+  `data-fotos`. Ninguna se descarga hasta que se abre el visor.
+- **Si se reordena una galería, sube `VER_FOTOS` en `main.js`.** Al cambiar
+  el orden, un archivo se queda con el mismo nombre y otro contenido, y el
+  navegador seguiría enseñando el de antes; esa constante va pegada a la URL
+  (`...webp?v=20261216`) y lo evita. Lo mismo con las cuatro portadas de los
+  sabores, que llevan su `?v=` a mano en el HTML.
+- **Los postres van juntos al final de la galería de gastronomía** (de la 14
+  a la 19). Si entran fotos nuevas de comida salada, van antes de la 14;
+  si son de postre, detrás.
 - **Vídeos de fondo.** La portada y las cinco tarjetas de formato llevan
   vídeo de fondo bajo un velo oscuro. Los cinco de las tarjetas no se
   descargan al abrir: `preload="none"` y sin `autoplay`; los arranca el
