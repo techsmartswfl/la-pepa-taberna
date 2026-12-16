@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="assets/css/styles.css?v=20261216b" />
+<link rel="stylesheet" href="assets/css/styles.css?v=20261216c" />
 </head>
 <body>
 
@@ -124,9 +124,37 @@
     <p class="destacada">Tradición, sabor y ese toque salaíto que nos hace diferentes.</p>
   </section>
 
+  <!-- ============ EVENTOS DE EMPRESA ============
+       OCULTO a proposito: faltan el video y el texto, que manda Silvia.
+       Para encenderlo hacen falta tres cosas y nada mas:
+         1. dejar el video en assets/video/eventos.mp4 y su primer
+            fotograma en assets/video/eventos.jpg (como los de las
+            tarjetas de formato: 800 px de ancho, sin audio, CRF 33);
+         2. escribir el texto donde dice PENDIENTE;
+         3. quitar el atributo "hidden" de la seccion.
+       Mientras siga oculta el video no se descarga (preload="none" y sin
+       autoplay). El logo si: Chrome ignora loading="lazy" cuando el
+       elemento no se pinta. Son 21 KB, asi que no se toca.
+       Misma receta que las tarjetas de formato -video de fondo, velo
+       oscuro y logo encima-, pero con el logo centrado. El fondo del
+       bloque es el mismo del formulario. -->
+  <section class="bloque bloque-eventos" id="eventos" hidden>
+   <div class="interior">
+    <div class="eventos-caja">
+      <video class="dia-video" muted loop playsinline preload="none"
+             poster="assets/video/eventos.jpg" aria-hidden="true" tabindex="-1">
+        <source src="assets/video/eventos.mp4" type="video/mp4" />
+      </video>
+      <img class="eventos-logo" src="assets/img/eventos.webp" width="360" height="25"
+           alt="Eventos de empresa" loading="lazy" />
+      <p>PENDIENTE: el texto lo manda Silvia.</p>
+    </div>
+   </div>
+  </section>
+
   <!-- ============ 4. UN FORMATO DIFERENTE CADA DÍA ============
-       Fondo malva a proposito: los logos de los formatos (Comedia, Duende,
-       Cañas) solo existen en blanco. -->
+       Fondo malva a proposito: los logos de los cinco formatos solo existen
+       en blanco. -->
   <section class="bloque malva">
    <div class="interior">
     <p class="kicker">Nuestro gran diferencial</p>
@@ -143,11 +171,8 @@
         <source src="assets/video/dia-sevillanas.mp4" type="video/mp4" />
       </video>
       <p class="dia-cuando">Jueves</p>
-      <!-- Rotulo provisional hasta que llegue el logo de Sevillanas. Ocupa el
-           mismo hueco que los logos de las otras tarjetas para que el texto de
-           las cinco arranque a la misma altura. Cuando llegue el logo, esto se
-           cambia por un <img class="dia-logo"> y listo. -->
-      <h3 class="dia-nombre dia-rotulo">Sevillanas</h3>
+      <img class="dia-logo" src="assets/img/sevillanas.webp" width="360" height="93"
+           alt="Sevillanas" loading="lazy" />
       <p class="dia-lema">Gastronomía, tradición y alegría andaluza.</p>
       <p>
         Comidas y cenas con el ambiente lleno de música, y clases gratuitas de sevillanas sobre
@@ -451,6 +476,6 @@
   <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Foto siguiente">&#8250;</button>
 </div>
 
-<script src="assets/js/main.js?v=20261216c"></script>
+<script src="assets/js/main.js?v=20261216d"></script>
 </body>
 </html>

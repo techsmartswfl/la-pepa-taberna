@@ -60,7 +60,7 @@
   /* Al reordenar una galeria, un archivo cambia de contenido sin cambiar
      de nombre; esta version evita que el navegador saque la foto vieja de
      la cache. Subirla cada vez que se reordenen o reemplacen fotos. */
-  var VER_FOTOS = '20261216';
+  var VER_FOTOS = '20261216b';
 
   if (lb && lbImg && botones.length) {
     var fotos = [];      /* rutas del grupo abierto */

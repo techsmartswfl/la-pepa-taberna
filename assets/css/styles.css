@@ -240,17 +240,9 @@ p + p{margin-top:14px}
    de Duende (360x254). Asi el texto que va debajo empieza a la misma altura
    en las cinco tarjetas, aunque cada logo tenga su propia forma. Dentro del
    hueco cada uno se escala sin deformarse, pegado a la izquierda y centrado
-   en vertical. El dia sin logo (Sevillanas) usa el mismo hueco. */
-/* El .dia de delante no sobra: sin el, ".bloque h3" (mas especifica) le gana
-   el margen al titulo de Sevillanas y su texto baja 8 px respecto al resto. */
-.dia .dia-logo,.dia .dia-nombre{width:min(80%,290px);aspect-ratio:360/254;margin:0 0 14px}
-.dia .dia-logo{object-fit:contain;object-position:left center}
-.dia .dia-nombre{display:flex;align-items:center;font-size:1.4rem;font-weight:700}
-/* Provisional: imita el peso de los logos de los otros dias hasta que
-   llegue el de Sevillanas. Al sustituirlo por la imagen, se puede borrar.
-   El dia ("Jueves") va arriba en su .dia-cuando, como en las demas. */
-.dia .dia-rotulo{text-transform:uppercase;line-height:.92;letter-spacing:-.015em;
-  font-size:clamp(2rem,8.6vw,2.8rem);font-weight:700}
+   en vertical. */
+.dia .dia-logo{width:min(80%,290px);aspect-ratio:360/254;margin:0 0 14px;
+  object-fit:contain;object-position:left center}
 .dia-lema{font-weight:500;margin-bottom:12px}
 .dia p{color:rgba(255,255,255,.92);font-size:.95rem}
 
@@ -371,6 +363,23 @@ body.visor-abierto{overflow:hidden}
    en currentColor para que funcione igual sobre el cafe y sobre el blanco
    del hover; el cian y el rojo son fijos, como el logo de verdad. */
 .redes-botones .ico-relleno{fill:currentColor;stroke:none}
+
+/* ---------- Eventos de empresa ---------- */
+/* El bloque va del color del formulario; dentro, una caja con el video de
+   fondo y el mismo velo que las tarjetas de formato, pero con el logo
+   centrado en vez de pegado a la izquierda. Oculto hasta que lleguen el
+   video y el texto; ver el comentario del HTML. */
+.bloque-eventos{background:var(--rosa-claro);max-width:none}
+/* El ancho de lectura del resto de la pagina; el .interior solo lo
+   llevaba .malva. */
+.bloque-eventos .interior{max-width:820px;margin:0 auto}
+.eventos-caja{position:relative;isolation:isolate;overflow:hidden;text-align:center;
+  padding:56px 24px;background:rgba(0,0,0,.12);
+  border-radius:var(--radio-g);border:1px solid rgba(255,255,255,.3)}
+.eventos-caja::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:rgba(40,30,26,.66)}
+.eventos-logo{display:block;width:min(88%,560px);height:auto;margin:0 auto 18px}
+.bloque-eventos .eventos-caja p{color:rgba(255,255,255,.92);text-align:center}
 
 /* ---------- Formulario ---------- */
 .bloque-form{background:var(--rosa-claro);border-radius:var(--radio-g);

@@ -97,7 +97,8 @@ dos caminos suman un único evento.
      mismo o chocará con el texto.
 - **Cada casilla abre su propio visor** con las fotos de su carpeta: 19 en
   gastronomía, 8 en Las Cañas y en Sábados en Familia, 7 en Noches de
-  Comedia, 6 en las sevillanas, 4 en Noches con Duende y 1 en Eventos. El
+  Comedia, 6 en las sevillanas, 4 en Noches con Duende y 1 en Eventos. En
+  Comedia las tres primeras son del mismo cómico, a propósito. El
   visor es el mismo de las landings de Smart. Las rutas se calculan en
   `main.js` a partir de `data-grupo` y `data-fotos` (`lb-<grupo>-NN.webp`),
   así que al añadir fotos basta con numerarlas seguidas y subir
@@ -124,12 +125,14 @@ dos caminos suman un único evento.
 - El **vídeo de presentación** ya está puesto: `assets/video/intro.mp4`,
   minuto y medio con audio, 8,9 MB desde un original de 140 MB. Lleva
   `preload="none"`, así que no se descarga hasta que alguien le da al play.
-- **Falta un logo de formato:** *Sevillanas de La Pepa*. Mientras tanto ese
-  día lleva un rótulo tipográfico (`.dia-rotulo`) con la palabra «SEVILLANAS»
-  al peso de los otros logos; el día («Jueves») va arriba en su `.dia-cuando`,
-  igual que en las otras cuatro tarjetas. El rótulo ocupa el mismo hueco que
-  los logos (`aspect-ratio:360/254`) para que el texto de las cinco arranque a
-  la misma altura. Al llegar el logo, se sustituye por un `<img class="dia-logo">`.
+- **Módulo de «Eventos de empresa» a medio hacer.** Está escrito y maquetado
+  pero va con el atributo `hidden`, porque faltan el vídeo de fondo y el texto
+  (los manda Silvia). Para encenderlo: dejar `assets/video/eventos.mp4` y su
+  poster `eventos.jpg`, escribir el texto donde pone PENDIENTE y quitar el
+  `hidden`. Sigue la misma receta que las tarjetas de formato (vídeo de fondo,
+  velo oscuro y logo encima), con el logo centrado y el fondo del bloque en el
+  color del formulario. Mientras siga oculto el vídeo no se descarga; el logo
+  sí, porque Chrome ignora `loading="lazy"` en lo que no se pinta: 21 KB.
 - **Destino del formulario.** Hoy abre el correo del visitante con los datos
   rellenados, a `marketing@smartswfl.com`. Falta añadir
   `info@tabernalapepa.es` cuando el cliente confirme ese buzón (el `mailto:`
