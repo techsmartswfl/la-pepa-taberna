@@ -96,8 +96,12 @@ p + p{margin-top:14px}
 /* Variante en cajita, igual que los items de "Por que elegirnos". El rayita
    de arriba sobra dentro del cajon, asi que se quita. */
 /* El ".bloque >" hace falta para ganarle el color a ".bloque > p", que si no
-   deja el texto en gris claro sobre el beige: 2,4:1, ilegible. */
-.bloque > .destacada-caja,.destacada-caja{max-width:34ch;padding:22px 24px;
+   deja el texto en gris claro sobre el beige: 2,4:1, ilegible.
+   La frase tiene que leerse de una pieza, asi que nowrap y el tamaño atado al
+   ancho de pantalla; el cajon se ajusta a ella (width:fit-content). */
+.bloque > .destacada-caja,.destacada-caja{white-space:nowrap;width:fit-content;
+  max-width:100%;padding:20px 16px;
+  font-size:clamp(.7rem,3.6vw,1.08rem);
   border-radius:var(--radio-g);background:var(--rosa-claro);
   border:1px solid transparent;color:var(--tinta);
   transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
