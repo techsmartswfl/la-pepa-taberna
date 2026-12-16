@@ -218,10 +218,17 @@
    (seccion "Taberna La Pepa"). Si algun dia La Pepa tiene Worker propio,
    solo hay que cambiar ENDPOINT.
 
-   Tres eventos:
+   Eventos:
      view      alguien abre la pagina
-     form-ini  escribe en el primer campo del formulario (una vez por visita)
+     play      le da al play del video de presentacion
+     form-ini  escribe en el primer campo del formulario
      form      lo envia y pasa la validacion
+     red-ig    click en el boton de Instagram
+     red-tt    click en el boton de TikTok
+     mapa      abre el mapa (el enlace de la direccion o el incrustado)
+
+   Todos menos view se mandan una sola vez por visita: interesa cuanta gente
+   hace cada cosa, no cuantas veces le da la misma persona.
 
    El id del visitante es aleatorio y vive solo en este navegador: sirve
    para no contar diez veces a la misma persona, no identifica a nadie.
@@ -258,10 +265,49 @@
 
   avisa('view');
 
+  /* ---- Video de presentacion ----
+     Solo el de la seccion del video. Los de fondo de las tarjetas tambien
+     disparan 'play', pero los arranca el navegador solo, no una persona. */
+  var video = document.querySelector('.video-pepa');
+  if (video) {
+    video.addEventListener('play', function () { avisa('play'); }, { once: true });
+  }
+
+  /* ---- Botones de redes ---- */
+  var redes = document.querySelectorAll('.redes-botones a');
+  Array.prototype.forEach.call(redes, function (a) {
+    var cual = /tiktok/i.test(a.getAttribute('href')) ? 'red-tt' : 'red-ig';
+    a.addEventListener('click', function () { avisa(cual); }, { once: true });
+  });
+
+  /* ---- Mapa ----
+     Dos caminos y un solo contador. El enlace de la direccion es un click
+     normal. Dentro del mapa incrustado no se puede escuchar nada: es de
+     Google y va en otro origen. Lo que si se nota es que al pinchar en el
+     el foco se va al iframe y la ventana pierde el foco; con esas dos cosas
+     a la vez se sabe que la persona entro en el mapa. */
+  var yaMapa = false;
+  function avisaMapa() {
+    if (yaMapa) return;
+    yaMapa = true;
+    avisa('mapa');
+  }
+
+  var enlaceMapa = document.querySelector('.pie-datos a[href*="maps"]');
+  if (enlaceMapa) enlaceMapa.addEventListener('click', avisaMapa);
+
+  var mapa = document.querySelector('.pie-mapa');
+  if (mapa) {
+    window.addEventListener('blur', function () {
+      if (document.activeElement === mapa) avisaMapa();
+    });
+  }
+
+  /* ---- Formulario ---- */
   var form = document.getElementById('formFranquicia');
   if (!form) return;
 
   /* once:true para contar una sola vez a quien empieza a rellenar. */
   form.addEventListener('input', function () { avisa('form-ini'); }, { once: true });
-  form.addEventListener('lapepa:enviado', function () { avisa('form'); });
+  form.addEventListener('lapepa:enviado', function () { avisa('form'); }, { once: true });
 })();

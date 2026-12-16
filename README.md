@@ -55,6 +55,32 @@ columna de móvil abre ríos de espacio entre palabras. Los títulos, los
 pieza. El tamaño es un `clamp()` atado al ancho de pantalla: medido, ocupa
 251 px de los 265 disponibles a 320 de ancho, que es lo más estrecho que se ve.
 
+## Estadísticas
+La landing reporta al contador del Worker de Smart Kitchens (`/api/ev`), que es
+donde están la base de datos y el panel: **https://www.smartkitchensandclosets.com/statistics**,
+sección *Taberna La Pepa*. El código que los envía está al final de
+`assets/js/main.js`; si algún día La Pepa tiene Worker propio, basta cambiar
+`ENDPOINT`.
+
+| Evento | Cuándo |
+|---|---|
+| `view` | alguien abre la página |
+| `play` | le da al play del vídeo de presentación |
+| `form-ini` | escribe en el primer campo del formulario |
+| `form` | lo envía y pasa la validación |
+| `red-ig` / `red-tt` | click en el botón de Instagram o de TikTok |
+| `mapa` | abre el mapa |
+
+Todos menos `view` se mandan **una sola vez por visita**: interesa cuánta gente
+hace cada cosa, no cuántas veces le da la misma persona. El id del visitante es
+aleatorio, vive en `localStorage` y no identifica a nadie.
+
+**Lo del mapa tiene truco.** Dentro del iframe de Google no se puede escuchar
+nada: es otro origen. Lo que sí se nota desde fuera es que al pinchar dentro el
+foco pasa al iframe y la ventana pierde el suyo; con esas dos cosas a la vez se
+deduce el click. El enlace de la dirección es un click normal y corriente. Los
+dos caminos suman un único evento.
+
 ## Pendientes
 
 - **Las fotos ya están puestas**, las cuatro de los sabores y las siete de la
